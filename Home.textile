@@ -1,1 +1,2 @@
-Kendrick is a "domain-specific language":https://en.wikipedia.org/wiki/Domain-specific_language for epidemiology. The documentation herein will provide all the information necessary to understand how to use Kendrick in order to build, use and analyze epidemiological models.
+Kendrick is a "Domain-Specific Language":https://en.wikipedia.org/wiki/Domain-specific_language and Simulation Plaform for mathematical epidemiology modeling. The documentation herein will provide all the information necessary to understand how to use Kendrick in order to build, use and analyze epidemiological models.
+

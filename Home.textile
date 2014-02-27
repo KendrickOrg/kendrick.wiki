@@ -12,3 +12,5 @@ As a textual DSL, Kendrick helps to easily define a compartmental model of epide
 	model addEquation: (PPODEParser parse: 'R:t=gamma*I').	
 	model runDeterministSimulationFrom: 0.0 to: 1.0 withStep: 0.0001.
 	model plot: { #S . #I . #R }</code></pre>
+
+* "Why using DSL for epidemic modelling":

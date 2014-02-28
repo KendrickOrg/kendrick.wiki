@@ -1,6 +1,7 @@
 Kendrick is a "Domain-Specific Language":https://en.wikipedia.org/wiki/Domain-specific_language and Simulation Plaform for mathematical epidemiology modeling. The documentation herein will provide all the information necessary to understand how to use Kendrick in order to build, use and analyze epidemiological models. Kendrick is named following the person who has successfully used compartmental model in modelling the propagation of infectious diseases. Kendrick is specifically an embedded language inside the host language Smalltalk, which is integrated in the platform "Pharo/Moose":http://www.moosetechnology.org - an open source platform for software development and data analysis. In fact, Kendrick is developed by using a set of available tools of Moose such as: PetitParser, Graph-ET. Such tools help to build the own parser of Kendrick and to visualise the simulation results. 
 
-As a textual DSL, Kendrick helps to easily define a compartmental model of epidemics and to simulate it through deterministic, stochastic, or individual-based formalisms. 
+In order to facilitate the usages of domain experts in epidemiological modelling without programming, the textual DSL Kendrick allows to easily specify a compartmental model of epidemics and to simulate it through deterministic, stochastic or individual-based formalisms:
+ 
 <pre><code>        model := KEModel new.
         model atCompartment: #S putNumberOfIndividuals: 1e5 - 1.
         model atCompartment: #I putNumberOfIndividuals: 1.

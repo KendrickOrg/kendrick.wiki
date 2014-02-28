@@ -14,4 +14,6 @@ In order to facilitate the usages of domain experts in epidemiological modelling
 	model runDeterministSimulationFrom: 0.0 to: 1.0 withStep: 0.0001.
 	model plot: { #S . #I . #R }</code></pre>
 
-* "Why using DSL for epidemic modelling":https://github.com/UMMISCO/Kendrick/wiki/Why-using-DSL-for-epidemic-modelling
+* "How to install and build Kendrick":https://github.com/UMMISCO/Kendrick/wiki/How-to-install-and-build-Kendrick
+* "Syntax of Kendrick":https://github.com/UMMISCO/Kendrick/wiki/Syntax-of-Kendrick
+* "Examples of using Kendrick in epidemiological modelling":https://github.com/UMMISCO/Kendrick/wiki/Examples-of-specifying-epidemiological-models-in-Kendrick

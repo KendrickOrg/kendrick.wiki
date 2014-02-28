@@ -1,1 +1,1 @@
-bla bla bla
+Kendrick is integrated inside the open-source platform "Pharo/Moose":http://www.moosetechnology.org. To install and build Kendrick as a desktop application, it should download Pharo and Moose 

@@ -106,4 +106,4 @@ Then initialize the values for 6 compartments of the model
 	db open
 </pre></code>
 
-![Stochastic dynamics of infectious individuals from three host species resulting from using Gillespie's direct method](images/image2.png)
+![Stochastic dynamics of infectious individuals from three host species resulting from using Gillespie's direct method](images/example2.png)

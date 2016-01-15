@@ -1,1 +1,1 @@
-* 
+* [Example 1: Measles model](https://github.com/UMMISCO/kendrick/wiki/Example-1:-Measles-Model)

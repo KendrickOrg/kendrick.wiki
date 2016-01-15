@@ -72,7 +72,7 @@ As same as the Example 3, but we suppose the population consists of two species 
 ```
 ## The model integrated with three concerns
 ```smalltalk
-|model spatialConcern multihostConcern SEIRSConcern|
+|model spatialConcern multiHostConcern SEIRSConcern|
         model := KEModel new population: (KEPopulation size: 27500).
 
         multiHostConcern := KEConcern new.
@@ -134,7 +134,7 @@ As same as the Example 3, but we suppose the population consists of two species 
 		probability: [ :aModel | aModel atParameter: #mu ].
 
 	model integrate: spatialConcern.
-	model integrate: multihostConcern.
+	model integrate: multiHostConcern.
 	model integrate: SEIRSConcern.
 	
 	model atParameter: #beta assignValue: 1.

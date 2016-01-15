@@ -18,7 +18,7 @@ multiHostConcern
 ## The SIR model with two species written in Kendrick language
 In this script, we define directly the transitions of the model. There are 6 transitions
 <pre><code>
-| model  multiHostConcern|
+| model  multiHostConcern simulator db|
 	multiHostConcern := KEConcern new.
 	multiHostConcern 
 		addAttribute: #species 

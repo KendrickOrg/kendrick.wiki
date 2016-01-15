@@ -1,1 +1,2 @@
 * [Example 1: Measles model](https://github.com/UMMISCO/kendrick/wiki/Example-1:-Measles-Model)
+* [Example 2: Multi-species model](https://github.com/UMMISCO/kendrick/wiki/Example-2:-Multi-species-model)

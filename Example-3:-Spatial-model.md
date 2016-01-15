@@ -112,3 +112,23 @@ Initialising the values for all compartments:
 	model atCompartment: { #status->#S. #patch->4 } put: 1000.
 	model atCompartment: { #status->#S. #patch->5 } put: 1000.
 </pre></code>
+
+## Deterministic dynamics of infectious individuals in each patch, using RK4 Solver
+<pre><code>
+    simulator := KESimulator new: #RungeKutta from: 0 to: 500 step: 1.
+	simulator executeOn: model.
+	db := KEDiagramBuilder new.
+	db data: [|tmp| tmp := OrderedCollection new.
+	tmp addAll: (simulator timeSeriesAt: '{#status: #I,#patch:1}').
+	tmp addAll: (simulator timeSeriesAt: '{#status: #I,#patch:2}').
+	tmp addAll: (simulator timeSeriesAt: '{#status: #I,#patch:3}').
+	tmp addAll: (simulator timeSeriesAt: '{#status: #I,#patch:4}').
+	tmp addAll: (simulator timeSeriesAt: '{#status: #I,#patch:5}').
+	tmp] value.
+	db legends: { 'patch 1'. 'patch 2'. 'patch 3'. 'patch 4'. 'patch 5'}.
+	db legendTitle: 'Infectious'.
+	db xLabel: 'Time (days)'.
+	db open
+</pre></code>
+
+![](https://lh6.googleusercontent.com/-hp18NubgC5s/VpjSMbnkBaI/AAAAAAAACMk/XA7FOmNtMXE/w520-h281-no/Screen%2BShot%2B2016-01-14%2Bat%2B7.57.07%2BAM.png)

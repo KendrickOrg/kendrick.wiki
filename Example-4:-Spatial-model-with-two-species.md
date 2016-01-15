@@ -72,7 +72,7 @@ As same as the Example 3, but we suppose the population consists of two species 
 ```
 ## The model integrated with three concerns
 ```smalltalk
-|model spatialConcern multiHostConcern SEIRSConcern|
+|model spatialConcern multiHostConcern SEIRSConcern simulator db|
         model := KEModel new population: (KEPopulation size: 27500).
 
         multiHostConcern := KEConcern new.

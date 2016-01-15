@@ -9,6 +9,7 @@ As same as the Example 3, but we suppose the population consists of two species 
 |model spatialConcern multiHostConcern seirsConcern simulator db|
         model := KEModel new population: (KEPopulation size: 27500).
 
+"Multi-host concern"
         multiHostConcern := KEConcern new.
     multiHostConcern 
         addAttribute: #species 

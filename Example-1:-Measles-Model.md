@@ -19,7 +19,7 @@ model   addEquation: 'S:t=mu*N - beta*S*I - mu*S' parseAsAnEquation.
 model   addEquation: 'E:t=beta*S*I - sigma*E - mu*E' parseAsAnEquation.
 model   addEquation: 'I:t=sigma*E - gamma*I - mu*I' parseAsAnEquation.
 model   addEquation: 'R:t=gamma*I - mu*R' parseAsAnEquation.
-simulator := KESimulator new: #RungeKutta from: 0.0 to: 365 step: 1.
+simulator := KESimulator new: #RungeKutta from: 0.0 to: 150 step: 1.
 simulator executeOn: model.
 diag := (KEDiagramBuilder new) data: simulator allTimeSeries.
 diag xLabel: 'Time (days)'.

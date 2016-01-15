@@ -9,15 +9,15 @@ The system of ODEs representing this model is:
 The transition rate matrix of this concern is zero because there is no transition from one species to another one.
 This concern is defined in Kendrick language as below:
 
-<pre><code>
+```smalltalk
 multiHostConcern := KEConcern new.
 multiHostConcern 
      addAttribute: #species 
      value: #(#mosquito #reservoir1 #reservoir2).
-</code></pre>
+```
 ## The SIR model with two species written in Kendrick language
 In this script, we define directly the transitions of the model. There are 6 transitions
-<pre><code>
+```smalltalk
 | model  multiHostConcern simulator db|
 	multiHostConcern := KEConcern new.
 	multiHostConcern 
@@ -51,11 +51,11 @@ In this script, we define directly the transitions of the model. There are 6 tra
 		to: '{#status: #S}' 
 		probability: [ :m | m atParameter: #mu ].
 	model integrate: multiHostConcern.
-</pre></code>
+```
 
 The multi-species concern is integrated into the SIR model. After the integration, we specify some functional transition rates of the SIR model caused by the interaction with the multi-species concern.
 
-<pre><code>
+```smalltalk
 model 
 		atParameter: #mu
 		assignValue: 
@@ -82,11 +82,11 @@ model
 		(aModel atParameter: #rho) * 
 		(aModel atCompartment: {#status->#I})) sum
 		].
-</code></pre>
+```
 
 Then initialize the values for 6 compartments of the model
 
-<pre><code>
+```smalltalk
     model atCompartment: { #status->#S. #species->#mosquito } put: 9999.
 	model atCompartment: { #status->#I. #species->#mosquito } put: 1.
 	model atCompartment: { #status->#R. #species->#mosquito } put: 0.
@@ -96,14 +96,13 @@ Then initialize the values for 6 compartments of the model
 	model atCompartment: { #status->#S. #species->#reservoir2 } put: 2000.
 	model atCompartment: { #status->#I. #species->#reservoir2 } put: 0.
 	model atCompartment: { #status->#R. #species->#reservoir2 } put: 0.
-</code></pre>
-
+```
 ## The stochastic dynamics of the model using the Gillespie's direct algorithm
-<pre><code>
-	simulator := KESimulator new: #Gillespie from: 0.0 to: 0.5 step: 0.0027.
-	simulator executeOn: model.
-	db := (KEDiagramBuilder new) data: ((simulator timeSeriesAt: '{#status: #I}') sqrt).
-	db open
-</pre></code>
+```smalltalk
+simulator := KESimulator new: #Gillespie from: 0.0 to: 0.5 step: 0.0027.
+simulator executeOn: model.
+db := (KEDiagramBuilder new) data: ((simulator timeSeriesAt: '{#status: #I}') sqrt).
+db open
+```
 
 ![Stochastic dynamics of infectious individuals from three host species resulting from using Gillespie's direct method](images/example2.png)

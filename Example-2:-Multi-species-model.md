@@ -1,6 +1,6 @@
 ## A mosquito-borne disease with three host species
-The SI model with demography of a mosquito-borne disease with three host species: the primary host (mosquito) and two unspecified species, reservoir1, reservoir2.
-The population is partitioned using two attributes: status and species leading to 2x3 compartments.
+The SIR model with demography of a mosquito-borne disease with three host species: the primary host (mosquito) and two unspecified species, reservoir1, reservoir2.
+The population is partitioned using two attributes: status and species leading to 3x3 compartments.
 The system of ODEs representing this model is:
 
 ![The system of ODEs of SI multi-species model](https://lh5.googleusercontent.com/-5h-MaOFjL1k/VpjIAHEjhyI/AAAAAAAACJk/7ZN_u0FavUM/w291-h140-no/Screen%2BShot%2B2016-01-15%2Bat%2B5.20.25%2BPM.png)
@@ -15,7 +15,8 @@ multiHostConcern
      addAttribute: #species 
      value: #(#mosquito #reservoir1 #reservoir2).
 </code></pre>
-## The SI model with two species written in Kendrick language
+## The SIR model with two species written in Kendrick language
+In this script, we define directly the transitions of the model. There are 6 transitions
 <pre><code>
 | model  multiHostConcern|
 	multiHostConcern := KEConcern new.
@@ -39,24 +40,23 @@ multiHostConcern
 		addTransitionFrom: '{#status: #I}' 
 		to: '{#status: #R}' 
 		probability: [ :m | m atParameter: #gamma ].
-	model 
-		addTransitionFrom: '{#status: #S}' 
-		to: #empty 
-		probability: [ :m | m atParameter: #mu ].
-	model 
-		addTransitionFrom: '{#status: #I}' 
-		to: #empty 
-		probability: [ :m | m atParameter: #mu ].
-	model 
-		addTransitionFrom: '{#status: #R}' 
-		to: #empty 
-		probability: [ :m | m atParameter: #mu ].
+	#(#S #I #R) do: [ :each| 
+		model 
+			addTransitionFrom: {#status->each} 
+			to: #empty 
+			probability: [ :m | m atParameter: #mu ].
+		].
 	model 
 		addTransitionFrom: #empty 
 		to: '{#status: #S}' 
 		probability: [ :m | m atParameter: #mu ].
-	model integrate: multiHostConcern.	
-	model 
+	model integrate: multiHostConcern.
+</pre></code>
+
+The multi-species concern is integrated into the SIR model. After the integration, we specify some functional transition rates of the SIR model caused by the interaction with the multi-species concern.
+
+<pre><code>
+model 
 		atParameter: #mu
 		assignValue: 
 		[ :aModel| |c val| 
@@ -82,7 +82,12 @@ multiHostConcern
 		(aModel atParameter: #rho) * 
 		(aModel atCompartment: {#status->#I})) sum
 		].
-	model atCompartment: { #status->#S. #species->#mosquito } put: 9999.
+</code></pre>
+
+Then initialize the values for 6 compartments of the model
+
+<pre><code>
+model atCompartment: { #status->#S. #species->#mosquito } put: 9999.
 	model atCompartment: { #status->#I. #species->#mosquito } put: 1.
 	model atCompartment: { #status->#R. #species->#mosquito } put: 0.
 	model atCompartment: { #status->#S. #species->#reservoir1 } put: 1000.
@@ -91,4 +96,4 @@ multiHostConcern
 	model atCompartment: { #status->#S. #species->#reservoir2 } put: 2000.
 	model atCompartment: { #status->#I. #species->#reservoir2 } put: 0.
 	model atCompartment: { #status->#R. #species->#reservoir2 } put: 0.
-</pre></code>
+</code></pre>

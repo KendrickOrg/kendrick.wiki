@@ -199,3 +199,24 @@ As same as the Example 3, but we suppose the population consists of two species 
 	].
 </code></pre>
 ## The deterministic dynamics of the total infectious for each species, resulting from the RK4 solver
+<pre><code>
+simulator := KESimulator new: #RungeKutta from: 0 to: 500 step: 1.
+	simulator executeOn: model.
+	db := KEDiagramBuilder new.
+	
+	f := [:name| |d tmp|
+		tmp := (simulator timeSeriesAt: name) collect: [ :e| e value ].
+		d := OrderedCollection new.
+		1 to: tmp first data size do: [ :k| d add: (tmp collect: [:e| e data at: k]) sum ].
+		(KETimeSeries from: d withIndex: tmp first index) compartment: (STON fromString: name)
+		].
+	db data: { 
+		(f value: '{#status:#I,#species:#bird}'). 
+		(f value: '{#status: #I, #species: #human}') }.
+	db xLabel: 'Time (days)'.
+	db legendTitle: 'Total of infectious'.
+	db legends: { 'birds'. 'humans' }.
+
+	db open
+</code></pre>
+![](https://lh6.googleusercontent.com/-nDfkCGxfTCU/VpjUnF9lKcI/AAAAAAAACOM/U4SoaQTkBvk/w622-h501-no/Screen%2BShot%2B2016-01-07%2Bat%2B7.35.35%2BPM.png)

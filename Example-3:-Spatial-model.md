@@ -8,3 +8,28 @@ Suppose a SEIRS model in which individuals are categorised in four classes: firs
 The system of ODEs represents the SEIRS model is following:
 
 ![](https://lh5.googleusercontent.com/-pB5s0RUrgcw/VpjPmfr_iuI/AAAAAAAACLw/7isHfSkfiGE/w294-h176-no/Screen%2BShot%2B2016-01-15%2Bat%2B5.52.26%2BPM.png)
+
+## Definition of the spatial concern
+Suppose that the population is distributed on 5 patches organised in a ring, patch i connects to patch i+1 and patch n connect to patch 1.
+
+<pre><code>
+| spatialConcern|
+	spatialConcern := KEConcern new.
+	spatialConcern addAttribute: #patch value: (1 to: 5) asArray.
+	spatialConcern addParameter: #rho.
+	(1 to: 5) do: [ :i| 
+		(i < 5) 
+		ifTrue: [  
+			spatialConcern 
+				addTransitionFrom: { #patch->i } 
+				to: { #patch->(i+1) } 
+				probability: [ :aModel| aModel atParameter: #rho ].
+		]
+		ifFalse: [  
+			spatialConcern 
+				addTransitionFrom: { #patch->i } 
+				to: { #patch->1 } 
+				probability: [ :aModel| aModel atParameter: #rho ].
+		]
+	]. 
+</pre></code>

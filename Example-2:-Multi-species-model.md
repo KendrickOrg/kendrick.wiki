@@ -87,7 +87,7 @@ model
 Then initialize the values for 6 compartments of the model
 
 <pre><code>
-model atCompartment: { #status->#S. #species->#mosquito } put: 9999.
+    model atCompartment: { #status->#S. #species->#mosquito } put: 9999.
 	model atCompartment: { #status->#I. #species->#mosquito } put: 1.
 	model atCompartment: { #status->#R. #species->#mosquito } put: 0.
 	model atCompartment: { #status->#S. #species->#reservoir1 } put: 1000.
@@ -97,3 +97,13 @@ model atCompartment: { #status->#S. #species->#mosquito } put: 9999.
 	model atCompartment: { #status->#I. #species->#reservoir2 } put: 0.
 	model atCompartment: { #status->#R. #species->#reservoir2 } put: 0.
 </code></pre>
+
+## The stochastic dynamics of the model using the Gillespie's direct algorithm
+<pre><code>
+	simulator := KESimulator new: #Gillespie from: 0.0 to: 0.5 step: 0.0027.
+	simulator executeOn: model.
+	db := (KEDiagramBuilder new) data: ((simulator timeSeriesAt: '{#status: #I}') sqrt).
+	db open
+</pre></code>
+
+![Stochastic dynamics of infectious individuals from three host species resulting from using Gillespie's direct method](https://lh5.googleusercontent.com/-J1JF15YaISo/VpjM6OXVbkI/AAAAAAAACKY/nPYxtjiQ3ag/w623-h501-no/Screen%2BShot%2B2016-01-15%2Bat%2B5.36.04%2BPM.png)

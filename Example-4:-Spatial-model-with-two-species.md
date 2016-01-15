@@ -70,6 +70,132 @@ As same as the Example 3, but we suppose the population consists of two species 
 		]
 	]. 
 </code></pre>
-## The model integrated with three concerns:
+## The model integrated with three concerns
+<pre><code>
+|model spatialConcern multihostConcern SEIRSConcern|
+        model := KEModel new population: (KEPopulation size: 27500).
 
+        multiHostConcern := KEConcern new.
+	multiHostConcern 
+		addAttribute: #species 
+		value: #(#human #bird).
+
+        spatialConcern := KEConcern new.
+	spatialConcern addAttribute: #patch value: (1 to: 5) asArray.
+	spatialConcern addParameter: #rho.
+	(1 to: 5) do: [ :i| 
+		(i < 5) 
+		ifTrue: [  
+			spatialConcern 
+				addTransitionFrom: { #patch->i } 
+				to: { #patch->(i+1) } 
+				probability: [ :aModel| aModel atParameter: #rho ].
+		]
+		ifFalse: [  
+			spatialConcern 
+				addTransitionFrom: { #patch->i } 
+				to: { #patch->1 } 
+				probability: [ :aModel| aModel atParameter: #rho ].
+		]
+	]. 
+
+        SEIRSConcern := KEConcern new.
+	SEIRSConcern attributes: {#status->#(#S #E #I #R)}.
+	SEIRSConcern addParameters: { #beta. #gamma. #mu. #sigma. #v }.
+	SEIRSConcern addParameter: #lambda value: [ :aModel | 
+			(aModel atParameter: #beta) * 
+			(aModel atCompartment: {#status->#I}) / (aModel atParameter: #N) ].
+	SEIRSConcern
+		addTransitionFrom: '{#status: #S}'
+		to: '{#status: #E}'
+		probability: [ :aModel | 
+			(aModel atParameter: #lambda) ].
+	SEIRSConcern 
+		addTransitionFrom: '{#status: #E}' 
+		to: '{#status: #I}' 
+		probability: [ :aModel | aModel atParameter: #sigma ].
+	SEIRSConcern 
+		addTransitionFrom: '{#status: #I}' 
+		to: '{#status: #R}' 
+		probability: [ :aModel | aModel atParameter: #gamma ].
+	SEIRSConcern 
+		addTransitionFrom: '{#status: #R}' 
+		to: '{#status: #S}' 
+		probability: [ :aModel | aModel atParameter: #v ].
+	#(S E I R) do: [ :each| 
+		SEIRSConcern 
+			addTransitionFrom: {#status->each}
+			to: #empty 
+			probability: [ :aModel | aModel atParameter: #mu ].
+		].
+	SEIRSConcern 
+		addTransitionFrom: #empty 
+		to: '{#status: #S}' 
+		probability: [ :aModel | aModel atParameter: #mu ].
+
+	model integrate: spatialConcern.
+	model integrate: multihostConcern.
+	model integrate: SEIRSConcern.
+	
+	model atParameter: #beta assignValue: 1.
+	model atParameter: #mu assignValue: [ :aModel| |c val| 
+		c := aModel currentCompartment at: #species.
+		c = #human ifTrue: [ val := 0.0000365 ].
+		c = #bird ifTrue: [ val := 0.00137 ].
+		val ].
+	model atParameter: #sigma assignValue: [ :aModel| |c val| 
+		c := aModel currentCompartment at: #species.
+		c = #human ifTrue: [ val := 0.5 ].
+		c = #bird ifTrue: [ val := 0.67 ].
+		val ].
+	model atParameter: #gamma assignValue: [ :aModel| |c val| 
+		c := aModel currentCompartment at: #species.
+		c = #human ifTrue: [ val := 0.25 ].
+		c = #bird ifTrue: [ val := 0.233 ].
+		val ].
+	model atParameter: #v assignValue: 0.00274.
+	model atParameter: #N assignValue: [ :aModel| |c| 
+		c := OrderedCollection new.
+		c add: (aModel currentCompartment at: #patch).
+		c add: (aModel currentCompartment at: #species).
+		aModel sizeOfPopulation: (c asArray)
+	].
+	model atParameter: #rho assignValue: [ :aModel| |c val|
+		c := aModel currentCompartment at: #species.
+		c = #bird ifTrue: [ val := 0.1 ].
+		c = #human ifTrue: [ val := 0.03 ].
+		c := aModel currentCompartment at: #status.
+		c = #I ifTrue: [ val := 0 ].
+		val
+	].
+	model addParameter: #delta value: [ :aModel| |c val| 
+		c := aModel currentCompartment at: #species.
+		c = #human ifTrue: [ val := #(0 0.21) ].
+		c = #bird ifTrue: [ val := #(0 0.42) ].
+		val
+	]. 
+	model atParameter: #lambda assignValue: [ :aModel| |c|
+		c := aModel currentCompartment at: #patch.
+		((aModel atParameter: #beta) *
+		(aModel atParameter: #delta) *
+		(aModel atCompartment: {#status->#I. #patch->c}) / (aModel atParameter: #N)) sum.
+	].
+	model 
+		atCompartment: { #status->#S. #species->#bird. #patch->1 } 
+		put: 4990
+		atOthersPut: 0.
+	model 
+		atCompartment: { #status->#I. #species->#bird. #patch->1 } 
+		put: 10.
+	2 to: 5 do: [ :i| 
+		model 
+			atCompartment: { #status->#S. #species->#bird. #patch->i } 
+			put: 5000.
+	].
+	1 to: 5 do: [ :i| 
+		model 
+			atCompartment: { #status->#S. #species->#human. #patch->i } 
+			put: 500 
+	].
+</code></pre>
 ## The deterministic dynamics of the total infectious for each species, resulting from the RK4 solver

@@ -7,17 +7,18 @@ As same as the Example 3, but we suppose the population consists of two species 
 
 ```smalltalk
 |model spatialConcern multiHostConcern seirsConcern simulator db|
-        model := KEModel new population: (KEPopulation size: 27500).
+model := KEModel new population: (KEPopulation size: 27500).
 
 "Multi-host concern"
-        multiHostConcern := KEConcern new.
-    multiHostConcern 
-        addAttribute: #species 
-        value: #(#human #bird).
+multiHostConcern := KEConcern new.
+multiHostConcern
+   addAttribute: #species 
+   value: #(#human #bird).
 
-        spatialConcern := KEConcern new.
-    spatialConcern addAttribute: #patch value: (1 to: 5) asArray.
-    spatialConcern addParameter: #rho.
+"Spatial concern"
+spatialConcern := KEConcern new.
+spatialConcern addAttribute: #patch value: (1 to: 5) asArray.
+spatialConcern addParameter: #rho.
     (1 to: 5) do: [ :i| 
         (i < 5) 
         ifTrue: [  
@@ -34,13 +35,14 @@ As same as the Example 3, but we suppose the population consists of two species 
         ]
     ]. 
 
-        seirsConcern := KEConcern new.
-    seirsConcern attributes: {#status->#(#S #E #I #R)}.
-    seirsConcern addParameters: { #beta. #gamma. #mu. #sigma. #v }.
-    seirsConcern addParameter: #lambda value: [ :aModel | 
+"SEIRS concern"
+seirsConcern := KEConcern new.
+seirsConcern attributes: {#status->#(#S #E #I #R)}.
+seirsConcern addParameters: { #beta. #gamma. #mu. #sigma. #v }.
+seirsConcern addParameter: #lambda value: [ :aModel | 
             (aModel atParameter: #beta) * 
             (aModel atCompartment: {#status->#I}) / (aModel atParameter: #N) ].
-    seirsConcern
+seirsConcern
         addTransitionFrom: '{#status: #S}'
         to: '{#status: #E}'
         probability: [ :aModel | 
@@ -67,6 +69,8 @@ As same as the Example 3, but we suppose the population consists of two species 
         addTransitionFrom: #empty 
         to: '{#status: #S}' 
         probability: [ :aModel | aModel atParameter: #mu ].
+
+"Concerns integration"
 
     model integrate: spatialConcern.
     model integrate: multiHostConcern.

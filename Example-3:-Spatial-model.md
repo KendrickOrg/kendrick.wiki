@@ -131,4 +131,4 @@ Initialising the values for all compartments:
 	db open
 </pre></code>
 
-![](https://lh6.googleusercontent.com/-hp18NubgC5s/VpjSMbnkBaI/AAAAAAAACMk/XA7FOmNtMXE/w520-h281-no/Screen%2BShot%2B2016-01-14%2Bat%2B7.57.07%2BAM.png)
+![](images/example3.png)

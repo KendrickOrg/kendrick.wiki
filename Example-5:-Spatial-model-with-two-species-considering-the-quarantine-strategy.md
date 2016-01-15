@@ -15,3 +15,4 @@ model atParameter: #rho assignValue: [ :aModel| |c val|
 ## Comparing to the results of the Example 4
 Because of the restriction of travel of infectious individuals, the total number of infectious in each species reduces.
 
+![](https://lh4.googleusercontent.com/-ah9rLl0nQZQ/Vpja6rNuLgI/AAAAAAAACPY/RsO77TIqx_M/w550-h501-no/Screen%2BShot%2B2016-01-15%2Bat%2B6.41.09%2BPM.png)

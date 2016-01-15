@@ -25,4 +25,4 @@ diag := (KEDiagramBuilder new) data: simulator allTimeSeries.
 diag xLabel: 'Time (days)'.
 diag open.
 ```
-![Dynamics obtained from applying RK4 Solver on the measles model](https://lh6.googleusercontent.com/-McnshL5qDJo/VpjD16X0HPI/AAAAAAAACIs/78HSxO-VU6s/w736-h501-no/Screen%2BShot%2B2016-01-15%2Bat%2B5.02.26%2BPM.png)
+![Dynamics obtained from applying RK4 Solver on the measles model](images/example1.png)

@@ -25,7 +25,7 @@ The most appropriate model representing measles epidemics is the SEIR with demog
 ![Dynamics obtained from applying RK4 Solver on the measles model](https://lh6.googleusercontent.com/-McnshL5qDJo/VpjD16X0HPI/AAAAAAAACIs/78HSxO-VU6s/w736-h501-no/Screen%2BShot%2B2016-01-15%2Bat%2B5.02.26%2BPM.png)
 
 <pre><code>
-        simulator := KESimulator new: #RungeKutta from: 0.0 to: 365 step: 1.
+simulator := KESimulator new: #RungeKutta from: 0.0 to: 365 step: 1.
 	simulator executeOn: model.
 	diag := (KEDiagramBuilder new) data: simulator allTimeSeries.
 	diag xLabel: 'Time (days)'.

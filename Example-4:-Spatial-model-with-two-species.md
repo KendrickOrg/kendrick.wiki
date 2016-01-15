@@ -164,8 +164,6 @@ As same as the Example 3, but we suppose the population consists of two species 
 		c := aModel currentCompartment at: #species.
 		c = #bird ifTrue: [ val := 0.1 ].
 		c = #human ifTrue: [ val := 0.03 ].
-		c := aModel currentCompartment at: #status.
-		c = #I ifTrue: [ val := 0 ].
 		val
 	].
 	model addParameter: #delta value: [ :aModel| |c val| 

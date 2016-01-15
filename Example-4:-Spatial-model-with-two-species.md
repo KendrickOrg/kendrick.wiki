@@ -4,7 +4,7 @@ As same as the Example 3, but we suppose the population consists of two species 
 ![](https://lh5.googleusercontent.com/-YqH6jTyZ71k/VpjTF4yWgmI/AAAAAAAACNw/qE0OHyNXV-w/w427-h275-no/Screen%2BShot%2B2016-01-15%2Bat%2B6.07.47%2BPM.png)
 
 ## The SEIRS concern
-<pre><code>
+```smalltalk
 | SEIRSConcern |
 	SEIRSConcern := KEConcern new.
 	SEIRSConcern attributes: {#status->#(#S #E #I #R)}.
@@ -39,17 +39,17 @@ As same as the Example 3, but we suppose the population consists of two species 
 		addTransitionFrom: #empty 
 		to: '{#status: #S}' 
 		probability: [ :aModel | aModel atParameter: #mu ].
-</code></pre>
+```
 ## The multi-species concern
-<pre><code>
+```smalltalk
 | multiHostConcern |
 	multiHostConcern := KEConcern new.
 	multiHostConcern 
 		addAttribute: #species 
 		value: #(#human #bird).
-</code></pre>
+```
 ## The spatial concern
-<pre><code>
+```smalltalk
 | spatialConcern|
 	spatialConcern := KEConcern new.
 	spatialConcern addAttribute: #patch value: (1 to: 5) asArray.
@@ -69,9 +69,9 @@ As same as the Example 3, but we suppose the population consists of two species 
 				probability: [ :aModel| aModel atParameter: #rho ].
 		]
 	]. 
-</code></pre>
+```
 ## The model integrated with three concerns
-<pre><code>
+```smalltalk
 |model spatialConcern multihostConcern SEIRSConcern|
         model := KEModel new population: (KEPopulation size: 27500).
 
@@ -197,9 +197,9 @@ As same as the Example 3, but we suppose the population consists of two species 
 			atCompartment: { #status->#S. #species->#human. #patch->i } 
 			put: 500 
 	].
-</code></pre>
+```
 ## The deterministic dynamics of the total infectious for each species, resulting from the RK4 solver
-<pre><code>
+```smalltalk
 simulator := KESimulator new: #RungeKutta from: 0 to: 500 step: 1.
 	simulator executeOn: model.
 	db := KEDiagramBuilder new.
@@ -217,6 +217,7 @@ simulator := KESimulator new: #RungeKutta from: 0 to: 500 step: 1.
 	db legendTitle: 'Total of infectious'.
 	db legends: { 'birds'. 'humans' }.
 
-	db open
-</code></pre>
+	db open.
+```
+
 ![](https://lh6.googleusercontent.com/-nDfkCGxfTCU/VpjUnF9lKcI/AAAAAAAACOM/U4SoaQTkBvk/w622-h501-no/Screen%2BShot%2B2016-01-07%2Bat%2B7.35.35%2BPM.png)

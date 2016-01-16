@@ -5,7 +5,6 @@ The most appropriate model representing measles epidemics is the SEIR with demog
 
 ## Kendrick script to specify this model
 ```smalltalk
-| model simulator diag|
 model := KEModel new population: (KEPopulation size: 100000).
 model addAttribute: #status value: #(S E I R).
 model atCompartment: { #status->#S } put: 99999 atOthersPut: 0.

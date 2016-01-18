@@ -2,7 +2,7 @@ Kendrick is a "Domain-Specific Language":https://en.wikipedia.org/wiki/Domain-sp
 
 In order to facilitate the usages of domain experts in epidemiological modelling without programming, the textual DSL Kendrick allows to easily specify a compartmental model of epidemics and to simulate it through deterministic, stochastic or individual-based formalisms:
  
-```smalltalk    
+```smalltalk
 | model |
 	model := KEModel new.
 	model population: (KEPopulation size: 100000).
@@ -23,7 +23,6 @@ In order to facilitate the usages of domain experts in epidemiological modelling
 	      to: '{#status: #R}' 
 	      probability: [ :m | m atParameter: #gamma ].
 ```
-
 * "How to install and build Kendrick":https://github.com/UMMISCO/Kendrick/wiki/How-to-install-and-build-Kendrick
 * "Syntax of Kendrick":https://github.com/UMMISCO/Kendrick/wiki/Syntax-of-Kendrick
 * "Examples of using Kendrick in epidemiological modelling":https://github.com/UMMISCO/Kendrick/wiki/Examples-of-specifying-epidemiological-models-in-Kendrick

@@ -8,22 +8,22 @@ The system of ODEs representing this model is:
 ## The SIR model with two species written in Kendrick language
 In this script, we define directly the transitions of the model. There are 6 transitions.
 ```smalltalk
-    model := KEModel new.
-    model population: (KEPopulation size: 13000).
-    model attributes: {(#status -> #(#S #I #R))}.
-    model addParameter: #mu value: 12.17.
-    model addParameter: #gamma value: 52.
-    model addParameter: #beta value: 1.
-    model addParameter: #lambda value: [ :aModel| 
+model := KEModel new.
+model population: (KEPopulation size: 13000).
+model attributes: {(#status -> #(#S #I #R))}.
+model addParameter: #mu value: 12.17.
+model addParameter: #gamma value: 52.
+model addParameter: #beta value: 1.
+model addParameter: #lambda value: [ :aModel| 
         (aModel atParameter: #beta) * 
         (aModel atCompartment: {#status->#I}) ].
-    model
-        addTransitionFrom: '{#status: #S}'
-        to: '{#status: #I}'
-        probability: [ :m | m atParameter: #lambda ].
-    model 
-        addTransitionFrom: '{#status: #I}' 
-        to: '{#status: #R}' 
+model
+   addTransitionFrom: '{#status: #S}'
+   to: '{#status: #I}'
+   probability: [ :m | m atParameter: #lambda ].
+model 
+   addTransitionFrom: '{#status: #I}' 
+   to: '{#status: #R}' 
         probability: [ :m | m atParameter: #gamma ].
     #(#S #I #R) do: [ :each| 
         model 
@@ -31,7 +31,7 @@ In this script, we define directly the transitions of the model. There are 6 tra
             to: #empty 
             probability: [ :m | m atParameter: #mu ].
         ].
-    model 
+model 
         addTransitionFrom: #empty 
         to: '{#status: #S}' 
         probability: [ :m | m atParameter: #mu ].

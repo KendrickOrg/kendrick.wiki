@@ -5,16 +5,6 @@ The system of ODEs representing this model is:
 
 ![The system of ODEs of SI multi-species model](https://lh5.googleusercontent.com/-5h-MaOFjL1k/VpjIAHEjhyI/AAAAAAAACJk/7ZN_u0FavUM/w291-h140-no/Screen%2BShot%2B2016-01-15%2Bat%2B5.20.25%2BPM.png)
 
-## The multi-species concern
-The transition rate matrix of this concern is zero because there is no transition from one species to another one.
-This concern is defined in Kendrick language as below:
-
-```smalltalk
-multiHostConcern := KEConcern new.
-multiHostConcern 
-     addAttribute: #species 
-     value: #(#mosquito #reservoir1 #reservoir2).
-```
 ## The SIR model with two species written in Kendrick language
 In this script, we define directly the transitions of the model. There are 6 transitions
 ```smalltalk

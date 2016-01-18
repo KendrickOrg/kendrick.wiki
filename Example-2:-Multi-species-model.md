@@ -37,10 +37,10 @@ model
         probability: [ :m | m atParameter: #mu ].
     model integrate: multiHostConcern.
 
- multiHostConcern := KEConcern new.
-    multiHostConcern 
-        addAttribute: #species 
-        value: #(#mosquito #reservoir1 #reservoir2).
+multiHostConcern := KEConcern new.
+multiHostConcern 
+   addAttribute: #species 
+   value: #(#mosquito #reservoir1 #reservoir2).
 
 model 
         atParameter: #mu
@@ -52,18 +52,18 @@ model
             c = #reservoir2 ifTrue: [ val := 0.05 ].
             val
         ].
-    model atParameter: #N assignValue: [ :aModel| |c| 
+model atParameter: #N assignValue: [ :aModel| |c| 
         c := aModel currentCompartment at: #species.
         aModel sizeOfPopulation: c
         ].
-    model addParameter: #rho value: [ :aModel| |c val|
+model addParameter: #rho value: [ :aModel| |c val|
         c := aModel currentCompartment at: #species.
         c = #mosquito ifTrue: [ val := #(0 0.02 0.02) ].
         c = #reservoir1 ifTrue: [ val := #(0.02 0 0) ].
         c = #reservoir2 ifTrue: [ val := #(0.02 0 0) ].
         val
         ].
-    model atParameter: #lambda assignValue: [ :aModel|
+model atParameter: #lambda assignValue: [ :aModel|
         ((aModel atParameter: #beta) * 
         (aModel atParameter: #rho) * 
         (aModel atCompartment: {#status->#I})) sum

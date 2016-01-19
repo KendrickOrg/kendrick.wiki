@@ -1,7 +1,7 @@
 Kendrick is integrated inside the open-source platform "Pharo/Moose":http://www.moosetechnology.org. Here is the instructions to install and build Kendrick as a desktop application, it should download the Virtual Machine of Pharo and the Moose image.
 * Download the stable VM of Pharo (4.0): "http://pharo.org/download":http://pharo.org/download
 * Download the stable version of Moose 5.1 image from: "http://www.moosetechnology.org/#install":http://www.moosetechnology.org/#install
-* Then open file image of Moose with the VM of Pharo.
+* Open the VM of Pharo, choose the image of Moose to load with this VM
 * Righ-click anywhere to open the main menu and choose Workspace
 * Paste the command to load the stable version of Kendrick 0.29
 ```smalltalk

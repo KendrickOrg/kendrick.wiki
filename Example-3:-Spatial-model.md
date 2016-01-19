@@ -14,8 +14,7 @@ This model can be specified through two concerns: spatial concern and SEIRS conc
 ## Definition of the spatial concern
 Suppose that the population is distributed on 5 patches organised in a ring, patch i connects to patch i+1 and patch n connect to patch 1.
 
-<pre><code>
-| spatialConcern|
+```
 	spatialConcern := KEConcern new.
 	spatialConcern addAttribute: #patch value: (1 to: 5) asArray.
 	spatialConcern addParameter: #rho.
@@ -34,11 +33,10 @@ Suppose that the population is distributed on 5 patches organised in a ring, pat
 				probability: [ :aModel| aModel atParameter: #rho ].
 		]
 	]. 
-</pre></code>
+```
 
 ## Definition of the SEIRS concern
-<pre><code>
-| SEIRSConcern |
+```
 	SEIRSConcern := KEConcern new.
 	SEIRSConcern attributes: {#status->#(#S #E #I #R)}.
 	SEIRSConcern addParameters: { #beta. #gamma. #mu. #sigma. #v }.
@@ -72,19 +70,70 @@ Suppose that the population is distributed on 5 patches organised in a ring, pat
 		addTransitionFrom: #empty 
 		to: '{#status: #S}' 
 		probability: [ :aModel | aModel atParameter: #mu ].
-</pre></code>
+```
 
 ## Specification of the model
-Integrating these two concerns into the model 
-<pre><code>
-    model := KEModel new.
+We will integrate two concerns defined above in the model and then specify interactions between these concerns. The full script of the model is:
+```
+        spatialConcern := KEConcern new.
+	spatialConcern addAttribute: #patch value: (1 to: 5) asArray.
+	spatialConcern addParameter: #rho.
+	(1 to: 5) do: [ :i| 
+		(i < 5) 
+		ifTrue: [  
+			spatialConcern 
+				addTransitionFrom: { #patch->i } 
+				to: { #patch->(i+1) } 
+				probability: [ :aModel| aModel atParameter: #rho ].
+		]
+		ifFalse: [  
+			spatialConcern 
+				addTransitionFrom: { #patch->i } 
+				to: { #patch->1 } 
+				probability: [ :aModel| aModel atParameter: #rho ].
+		]
+	]. 
+
+        SEIRSConcern := KEConcern new.
+	SEIRSConcern attributes: {#status->#(#S #E #I #R)}.
+	SEIRSConcern addParameters: { #beta. #gamma. #mu. #sigma. #v }.
+	SEIRSConcern addParameter: #lambda value: [ :aModel | 
+			(aModel atParameter: #beta) * 
+			(aModel atCompartment: {#status->#I}) / (aModel atParameter: #N) ].
+	SEIRSConcern
+		addTransitionFrom: '{#status: #S}'
+		to: '{#status: #E}'
+		probability: [ :aModel | 
+			(aModel atParameter: #lambda) ].
+	SEIRSConcern 
+		addTransitionFrom: '{#status: #E}' 
+		to: '{#status: #I}' 
+		probability: [ :aModel | aModel atParameter: #sigma ].
+	SEIRSConcern 
+		addTransitionFrom: '{#status: #I}' 
+		to: '{#status: #R}' 
+		probability: [ :aModel | aModel atParameter: #gamma ].
+	SEIRSConcern 
+		addTransitionFrom: '{#status: #R}' 
+		to: '{#status: #S}' 
+		probability: [ :aModel | aModel atParameter: #v ].
+	#(S E I R) do: [ :each| 
+		SEIRSConcern 
+			addTransitionFrom: {#status->each}
+			to: #empty 
+			probability: [ :aModel | aModel atParameter: #mu ].
+		].
+	SEIRSConcern 
+		addTransitionFrom: #empty 
+		to: '{#status: #S}' 
+		probability: [ :aModel | aModel atParameter: #mu ].
+
+        model := KEModel new.
 	model population: (KEPopulation size: 5000).
 	model integrate: spatialConcern.
 	model integrate: SEIRSConcern.
-</pre></code>
-Specifying the interaction between them.
-<pre><code>
-model atParameter: #beta assignValue: [ :aModel| |c val| 
+
+        model atParameter: #beta assignValue: [ :aModel| |c val| 
 		c := aModel currentCompartment at: #patch.
 		c = 1 ifTrue: [ val := 0.75 ] ifFalse: [ val := 0.5 ].
 		val	
@@ -102,20 +151,15 @@ model atParameter: #beta assignValue: [ :aModel| |c val|
 		c := aModel currentCompartment at: #patch.
 		(aModel atParameter: #beta) * (aModel atCompartment: {#status->#I. #patch->c}) / (aModel atParameter: #N)
 	].
-</pre></code>
-Initialising the values for all compartments:
-<pre><code>
-    model atCompartment: { #status->#S. #patch->1 } put: 900 atOthersPut: 0.
+
+        model atCompartment: { #status->#S. #patch->1 } put: 900 atOthersPut: 0.
 	model atCompartment: { #status->#I. #patch->1 } put: 100.
 	model atCompartment: { #status->#S. #patch->2 } put: 1000.
 	model atCompartment: { #status->#S. #patch->3 } put: 1000.
 	model atCompartment: { #status->#S. #patch->4 } put: 1000.
 	model atCompartment: { #status->#S. #patch->5 } put: 1000.
-</pre></code>
 
-## Deterministic dynamics of infectious individuals in each patch, using RK4 Solver
-<pre><code>
-    simulator := KESimulator new: #RungeKutta from: 0 to: 500 step: 1.
+        simulator := KESimulator new: #RungeKutta from: 0 to: 500 step: 1.
 	simulator executeOn: model.
 	db := KEDiagramBuilder new.
 	db data: [|tmp| tmp := OrderedCollection new.
@@ -129,6 +173,6 @@ Initialising the values for all compartments:
 	db legendTitle: 'Infectious'.
 	db xLabel: 'Time (days)'.
 	db open
-</pre></code>
+```
 
 ![](images/example3.png)

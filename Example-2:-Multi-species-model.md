@@ -35,12 +35,13 @@ model
         addTransitionFrom: #empty 
         to: '{#status: #S}' 
         probability: [ :m | m atParameter: #mu ].
-    model integrate: multiHostConcern.
 
 multiHostConcern := KEConcern new.
 multiHostConcern 
    addAttribute: #species 
    value: #(#mosquito #reservoir1 #reservoir2).
+
+model integrate: multiHostConcern.
 
 model 
         atParameter: #mu

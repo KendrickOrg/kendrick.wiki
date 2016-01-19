@@ -12,5 +12,9 @@ Gofer new
 ```
 * To load the development version of Kendrick
 ```smalltalk
-
+Gofer new
+    url: 'http://smalltalkhub.com/mc/UMMISCO/Kendrick/main';
+    package: 'ConfigurationOfKendrick';
+    load.
+(Smalltalk at: #ConfigurationOfKendrick) loadDevelopment
 ```

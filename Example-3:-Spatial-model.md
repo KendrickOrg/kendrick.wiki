@@ -14,7 +14,7 @@ This model can be specified through two concerns: spatial concern and SEIRS conc
 ## Definition of the spatial concern
 Suppose that the population is distributed on 5 patches organised in a ring, patch i connects to patch i+1 and patch n connect to patch 1.
 
-```
+```smalltalk
 	spatialConcern := KEConcern new.
 	spatialConcern addAttribute: #patch value: (1 to: 5) asArray.
 	spatialConcern addParameter: #rho.
@@ -36,7 +36,7 @@ Suppose that the population is distributed on 5 patches organised in a ring, pat
 ```
 
 ## Definition of the SEIRS concern
-```
+```smalltalk
 	SEIRSConcern := KEConcern new.
 	SEIRSConcern attributes: {#status->#(#S #E #I #R)}.
 	SEIRSConcern addParameters: { #beta. #gamma. #mu. #sigma. #v }.
@@ -74,7 +74,7 @@ Suppose that the population is distributed on 5 patches organised in a ring, pat
 
 ## Specification of the model
 We will integrate two concerns defined above in the model and then specify interactions between these concerns. The full script of the model is:
-```
+```smalltalk
         spatialConcern := KEConcern new.
 	spatialConcern addAttribute: #patch value: (1 to: 5) asArray.
 	spatialConcern addParameter: #rho.

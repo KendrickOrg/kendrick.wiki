@@ -10,7 +10,7 @@ Gofer new
     configurationOf:'Kendrick';
     loadVersion:'0.29'.
 ```
-* To load the development version of Kendrick
+* Then load the development version of Kendrick
 ```smalltalk
 Gofer new
     url: 'http://smalltalkhub.com/mc/UMMISCO/Kendrick/main';

@@ -15,7 +15,7 @@ This model can be specified through two concerns: spatial concern and SEIRS conc
 Suppose that the population is distributed on 5 patches organised in a ring, patch i connects to patch i+1 and patch n connect to patch 1.
 
 ```smalltalk
-	spatialConcern := KEConcern new.
+    spatialConcern := KEConcern new.
 	spatialConcern addAttribute: #patch value: (1 to: 5) asArray.
 	spatialConcern addParameter: #rho.
 	(1 to: 5) do: [ :i| 
@@ -37,7 +37,7 @@ Suppose that the population is distributed on 5 patches organised in a ring, pat
 
 ## Definition of the SEIRS concern
 ```smalltalk
-	SEIRSConcern := KEConcern new.
+    SEIRSConcern := KEConcern new.
 	SEIRSConcern attributes: {#status->#(#S #E #I #R)}.
 	SEIRSConcern addParameters: { #beta. #gamma. #mu. #sigma. #v }.
 	SEIRSConcern addParameter: #lambda value: [ :aModel | 
@@ -75,7 +75,7 @@ Suppose that the population is distributed on 5 patches organised in a ring, pat
 ## Specification of the model
 We will integrate two concerns defined above in the model and then specify interactions between these concerns. The full script of the model is:
 ```smalltalk
-        spatialConcern := KEConcern new.
+   spatialConcern := KEConcern new.
 	spatialConcern addAttribute: #patch value: (1 to: 5) asArray.
 	spatialConcern addParameter: #rho.
 	(1 to: 5) do: [ :i| 
@@ -94,7 +94,7 @@ We will integrate two concerns defined above in the model and then specify inter
 		]
 	]. 
 
-        SEIRSConcern := KEConcern new.
+   SEIRSConcern := KEConcern new.
 	SEIRSConcern attributes: {#status->#(#S #E #I #R)}.
 	SEIRSConcern addParameters: { #beta. #gamma. #mu. #sigma. #v }.
 	SEIRSConcern addParameter: #lambda value: [ :aModel | 
@@ -133,7 +133,7 @@ We will integrate two concerns defined above in the model and then specify inter
 	model integrate: spatialConcern.
 	model integrate: SEIRSConcern.
 
-        model atParameter: #beta assignValue: [ :aModel| |c val| 
+   model atParameter: #beta assignValue: [ :aModel| |c val| 
 		c := aModel currentCompartment at: #patch.
 		c = 1 ifTrue: [ val := 0.75 ] ifFalse: [ val := 0.5 ].
 		val	
@@ -152,14 +152,14 @@ We will integrate two concerns defined above in the model and then specify inter
 		(aModel atParameter: #beta) * (aModel atCompartment: {#status->#I. #patch->c}) / (aModel atParameter: #N)
 	].
 
-        model atCompartment: { #status->#S. #patch->1 } put: 900 atOthersPut: 0.
+   model atCompartment: { #status->#S. #patch->1 } put: 900 atOthersPut: 0.
 	model atCompartment: { #status->#I. #patch->1 } put: 100.
 	model atCompartment: { #status->#S. #patch->2 } put: 1000.
 	model atCompartment: { #status->#S. #patch->3 } put: 1000.
 	model atCompartment: { #status->#S. #patch->4 } put: 1000.
 	model atCompartment: { #status->#S. #patch->5 } put: 1000.
 
-        simulator := KESimulator new: #RungeKutta from: 0 to: 500 step: 1.
+   simulator := KESimulator new: #RungeKutta from: 0 to: 500 step: 1.
 	simulator executeOn: model.
 	db := KEDiagramBuilder new.
 	db data: [|tmp| tmp := OrderedCollection new.

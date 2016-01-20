@@ -37,39 +37,39 @@ Suppose that the population is distributed on 5 patches organised in a ring, pat
 
 ## Definition of the SEIRS concern
 ```smalltalk
-    SEIRSConcern := KEConcern new.
-	SEIRSConcern attributes: {#status->#(#S #E #I #R)}.
-	SEIRSConcern addParameters: { #beta. #gamma. #mu. #sigma. #v }.
-	SEIRSConcern addParameter: #lambda value: [ :aModel | 
-			(aModel atParameter: #beta) * 
-			(aModel atCompartment: {#status->#I}) / (aModel atParameter: #N) ].
-	SEIRSConcern
-		addTransitionFrom: '{#status: #S}'
-		to: '{#status: #E}'
-		probability: [ :aModel | 
-			(aModel atParameter: #lambda) ].
-	SEIRSConcern 
-		addTransitionFrom: '{#status: #E}' 
-		to: '{#status: #I}' 
-		probability: [ :aModel | aModel atParameter: #sigma ].
-	SEIRSConcern 
-		addTransitionFrom: '{#status: #I}' 
-		to: '{#status: #R}' 
-		probability: [ :aModel | aModel atParameter: #gamma ].
-	SEIRSConcern 
-		addTransitionFrom: '{#status: #R}' 
-		to: '{#status: #S}' 
-		probability: [ :aModel | aModel atParameter: #v ].
-	#(S E I R) do: [ :each| 
-		SEIRSConcern 
-			addTransitionFrom: {#status->each}
-			to: #empty 
-			probability: [ :aModel | aModel atParameter: #mu ].
-		].
-	SEIRSConcern 
-		addTransitionFrom: #empty 
-		to: '{#status: #S}' 
-		probability: [ :aModel | aModel atParameter: #mu ].
+ seirsConcern := KEConcern new.
+    seirsConcern attributes: {#status->#(#S #E #I #R)}.
+    seirsConcern addParameters: { #beta. #gamma. #mu. #sigma. #v }.
+    seirsConcern addParameter: #lambda value: [ :aModel | 
+            (aModel atParameter: #beta) * 
+            (aModel atCompartment: {#status->#I}) / (aModel atParameter: #N) ].
+    seirsConcern
+        addTransitionFrom: '{#status: #S}'
+        to: '{#status: #E}'
+        probability: [ :aModel | 
+            (aModel atParameter: #lambda) ].
+    seirsConcern 
+        addTransitionFrom: '{#status: #E}' 
+        to: '{#status: #I}' 
+        probability: [ :aModel | aModel atParameter: #sigma ].
+    seirsConcern 
+        addTransitionFrom: '{#status: #I}' 
+        to: '{#status: #R}' 
+        probability: [ :aModel | aModel atParameter: #gamma ].
+    seirsConcern 
+        addTransitionFrom: '{#status: #R}' 
+        to: '{#status: #S}' 
+        probability: [ :aModel | aModel atParameter: #v ].
+    #(S E I R) do: [ :each| 
+        seirsConcern 
+            addTransitionFrom: {#status->each}
+            to: #empty 
+            probability: [ :aModel | aModel atParameter: #mu ].
+        ].
+    seirsConcern 
+        addTransitionFrom: #empty 
+        to: '{#status: #S}' 
+        probability: [ :aModel | aModel atParameter: #mu ].
 ```
 
 ## Specification of the model

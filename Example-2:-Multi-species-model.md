@@ -70,15 +70,10 @@ model atParameter: #lambda assignValue: [ :aModel|
         (aModel atCompartment: {#status->#I})) sum
         ].
 
-model atCompartment: { #status->#S. #species->#mosquito } put: 9999.
-    model atCompartment: { #status->#I. #species->#mosquito } put: 1.
-    model atCompartment: { #status->#R. #species->#mosquito } put: 0.
+    model atCompartment: { #status->#I. #species->#mosquito } put: 1 atOthersPut: 0.
+    model atCompartment: { #status->#S. #species->#mosquito } put: 9999.
     model atCompartment: { #status->#S. #species->#reservoir1 } put: 1000.
-    model atCompartment: { #status->#I. #species->#reservoir1 } put: 0.
-    model atCompartment: { #status->#R. #species->#reservoir1 } put: 0.
     model atCompartment: { #status->#S. #species->#reservoir2 } put: 2000.
-    model atCompartment: { #status->#I. #species->#reservoir2 } put: 0.
-    model atCompartment: { #status->#R. #species->#reservoir2 } put: 0.
 
 simulator := KESimulator new: #Gillespie from: 0.0 to: 0.5 step: 0.0027.
 simulator executeOn: model.

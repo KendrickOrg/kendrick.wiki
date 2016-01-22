@@ -3,14 +3,14 @@ Kendrick is integrated inside the open-source platform "Pharo/Moose":http://www.
 * Download the last version of Moose image (6.0) from: "http://www.moosetechnology.org/#install":http://www.moosetechnology.org/#install
 * Open the VM of Pharo, choose the image of Moose to load with this VM
 * Righ-click anywhere to open the main menu and choose Playground
-* Paste the command to load the stable version of Kendrick 0.30
+* Paste the command below in Playground to load the stable version of Kendrick 0.30, then select all the command, right-click and choose 'Do it'
 ```smalltalk
 Gofer new
     url: 'http://smalltalkhub.com/mc/UMMISCO/Kendrick/main';
     configurationOf:'Kendrick';
     loadVersion:'0.30'.
 ```
-* To load the development version of Kendrick
+* To load the development version of Kendrick, paste the command below in Playground. Select all the command then right-click and choose Do it to execute this
 ```smalltalk
 Gofer new
     url: 'http://smalltalkhub.com/mc/UMMISCO/Kendrick/main';

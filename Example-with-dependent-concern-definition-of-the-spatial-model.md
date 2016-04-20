@@ -1,4 +1,4 @@
-## The same model of the example 3, but we specify the sir spatial model before, then specify the e-concern that depends on the sir concern.
+ The same model of the example 3, but we specify the sir spatial model before, then specify the e-concern that depends on the sir concern.
 
 ## The Kendrick code
 ```smalltalk

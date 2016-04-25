@@ -37,7 +37,7 @@ spatialConcern addParameter: #rho.
 "SEIRS concern"
 seirsConcern := KEConcern new.
 seirsConcern attributes: {#status->#(#S #E #I #R)}.
-seirsConcern addParameters: { #beta. #gamma. #mu. #sigma. #v }.
+seirsConcern addParameters: { #beta. #gamma. #mu. #sigma. #nu }.
 seirsConcern addParameter: #lambda value: [ :aModel | 
             (aModel atParameter: #beta) * 
             (aModel atCompartment: {#status->#I}) / (aModel atParameter: #N) ].
@@ -57,7 +57,7 @@ seirsConcern
     seirsConcern 
         addTransitionFrom: '{#status: #R}' 
         to: '{#status: #S}' 
-        probability: [ :aModel | aModel atParameter: #v ].
+        probability: [ :aModel | aModel atParameter: #nu ].
     #(S E I R) do: [ :each| 
         seirsConcern 
             addTransitionFrom: {#status->each}
@@ -75,7 +75,6 @@ seirsConcern
     model integrate: multiHostConcern.
     model integrate: seirsConcern.
 
-    model atParameter: #beta assignValue: 1.
     model atParameter: #mu assignValue: [ :aModel| |c val| 
         c := aModel currentCompartment at: #species.
         c = #human ifTrue: [ val := 0.0000365 ].
@@ -91,7 +90,7 @@ seirsConcern
         c = #human ifTrue: [ val := 0.25 ].
         c = #bird ifTrue: [ val := 0.233 ].
         val ].
-    model atParameter: #v assignValue: 0.00274.
+    model atParameter: #nu assignValue: 0.00274.
     model atParameter: #N assignValue: [ :aModel| |c| 
         c := OrderedCollection new.
         c add: (aModel currentCompartment at: #patch).
@@ -104,7 +103,7 @@ seirsConcern
         c = #human ifTrue: [ val := 0.03 ].
         val
     ].
-    model addParameter: #delta value: [ :aModel| |c val| 
+    model atParameter: #beta assignValue: [ :aModel| |c val| 
         c := aModel currentCompartment at: #species.
         c = #human ifTrue: [ val := #(0 0.21) ].
         c = #bird ifTrue: [ val := #(0 0.42) ].
@@ -113,7 +112,6 @@ seirsConcern
     model atParameter: #lambda assignValue: [ :aModel| |c|
         c := aModel currentCompartment at: #patch.
         ((aModel atParameter: #beta) *
-        (aModel atParameter: #delta) *
         (aModel atCompartment: {#status->#I. #patch->c}) / (aModel atParameter: #N)) sum.
     ].
     model 

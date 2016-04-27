@@ -60,4 +60,4 @@ db data: (simulator timeSeriesAt: '{#status: #I}') log.
 db yLabel: 'log of infectious'.
 db open
 ```
-[Dynamics of infectious after logging for readability](https://lh6.googleusercontent.com/-cYh0XnEfb9g/VyBwz2kQD7I/AAAAAAAACVU/Zcn0UPvPra4F89K8Vwhiwov1RnVX83LvQCL0B/w516-h332-no/Screen%2BShot%2B2016-04-27%2Bat%2B2.55.59%2BPM.png)
+![Dynamics of infectious after logging for readability](https://lh6.googleusercontent.com/-cYh0XnEfb9g/VyBwz2kQD7I/AAAAAAAACVU/Zcn0UPvPra4F89K8Vwhiwov1RnVX83LvQCL0B/w516-h332-no/Screen%2BShot%2B2016-04-27%2Bat%2B2.55.59%2BPM.png)

@@ -48,4 +48,4 @@ db data: (simulator timeSeriesAt: '{#status: #I}').
 db open
 ```
 
-The result of this model is below:
+![Dynamics obtained from applying RK4 Solver on this model](images/example6.png)

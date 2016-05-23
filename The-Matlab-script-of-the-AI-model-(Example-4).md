@@ -79,3 +79,5 @@ dIdt = reshape(dIdt,[1 ns*np]);
 dRdt = reshape(dRdt,[1 ns*np]);
 res = [dSdt dEdt dIdt dRdt]';
 ```
+
+![Dynamics obtained from applying RK4 Solver on the AI model](https://lh5.googleusercontent.com/-zhJVdblR_Fs/V0LLTuOdu8I/AAAAAAAACWw/ECKlfZoRWuYCdPufC4EFq4pt98hWb79TgCL0B/w510-h384-no/AI_deterministic.png)

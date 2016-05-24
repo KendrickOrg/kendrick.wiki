@@ -20,6 +20,9 @@ model atParameter: #rho assignValue: [ :aModel| |c val|
 	].
 ```
 
+## The spatial with two species model considering the quarantine strategy
+We will reuse the definition of: SEIRS, spatial, multi-species concerns which are introduced in the Example 4.
+
 ## Comparing to the results of the Example 4
 Because of the restriction of travel of infectious individuals, the total number of infectious in each species reduces.
 

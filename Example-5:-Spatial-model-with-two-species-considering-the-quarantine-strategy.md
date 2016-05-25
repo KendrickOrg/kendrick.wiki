@@ -6,7 +6,7 @@ The SEIRS model with quarantine is formulated as below:
 
 Here, the quarantine concern will be specified as a dependent concern of the SEIR concern.
 ```smalltalk
-   QuarantineConcern := KEConcern dependOn: SEIRConcern.
+    QuarantineConcern := KEConcern dependOn: SEIRConcern.
 	QuarantineConcern addStatus: #(Q).
 	QuarantineConcern addTransitionFrom: { #status->#I } to: { #status->#Q } probability: 'delta'.
 	QuarantineConcern addTransitionFrom: { #status->#Q } to: { #status->#R } probability: 'epsilon'.

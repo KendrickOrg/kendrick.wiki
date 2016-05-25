@@ -33,7 +33,7 @@ We will reuse the definition of: SEIRS, spatial, multi-species concerns which ar
 ## Comparing to the results of the Example 4
 Because of the restriction of travel of infectious individuals, the total number of infectious in each species reduces.
 
-![](https://lh4.googleusercontent.com/-ah9rLl0nQZQ/Vpja6rNuLgI/AAAAAAAACPY/RsO77TIqx_M/w550-h501-no/Screen%2BShot%2B2016-01-15%2Bat%2B6.41.09%2BPM.png)
+![](https://lh3.googleusercontent.com/-u0wbSv3Q23I/V0Uhq9mQNnI/AAAAAAAACYE/-SyJpGTKwtws5-fnu4-KHb23l3NmJldkwCL0B/w533-h387-no/Screen%2BShot%2B2016-05-25%2Bat%2B10.52.17.png)
 
 The script of the model:
 ```smalltalk

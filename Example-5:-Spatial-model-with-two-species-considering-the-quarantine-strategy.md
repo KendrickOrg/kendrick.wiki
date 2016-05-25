@@ -139,7 +139,7 @@ The script of the model:
 		c = #bird ifTrue: [ val := 0.1 ].
 		c = #human ifTrue: [ val := 0.03 ].
 		c := aModel currentCompartment at: #status.
-      ((c = #Q) | (c = #I)) ifTrue: [ val := 0 ].
+                (c = #Q) ifTrue: [ val := 0 ].
 		val
 	].
 	

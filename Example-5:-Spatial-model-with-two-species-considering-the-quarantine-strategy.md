@@ -4,7 +4,16 @@ As same as the model expressed in the Example 4. But in this example, we conside
 The SEIRS model with quarantine is formulated as below:
 ![](https://lh3.googleusercontent.com/-6tLAecxNftg/V0R9Xx2IAMI/AAAAAAAACXY/qKxhZnSQ0vs7g79MRgygoh9epDdnaCNbQCL0B/w365-h229-no/Screen%2BShot%2B2016-05-24%2Bat%2B11.07.51%2BPM.png)
 
-Here, the quarantine concern will be specified as a dependent concern of the SEIRS concern.
+Here, the quarantine concern will be specified as a dependent concern of the SEIR concern.
+```smalltalk
+        QuarantineConcern := KEConcern dependOn: SEIRConcern.
+	QuarantineConcern addStatus: #(Q).
+	QuarantineConcern addTransitionFrom: { #status->#I } to: { #status->#Q } probability: 'delta'.
+	QuarantineConcern addTransitionFrom: { #status->#Q } to: { #status->#R } probability: 'epsilon'.
+	QuarantineConcern addTransitionFrom: { #status->#Q } to: #empty probability: 'mu'.
+	QuarantineConcern addParameters: { #delta. #epsilon }.
+	QuarantineConcern addParameter: #lambda value: 'beta*I/(N-Q)'.
+```
 
 
 To do that, juste change the functional rate of the migration transitions (through the rate rho).

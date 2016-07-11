@@ -49,4 +49,4 @@ db := KEDiagramBuilder new data: { (f value: '{#status:#I}') }.
 db open.
 ```
 
-![Infectious dynamics obtained by applying the individual-based simulation on the model](https://plus.google.com/photos/103497140822964363492/albums/6305922997825463201/6305923000090672226)
+![Infectious dynamics obtained by applying the individual-based simulation on the model](https://lh5.googleusercontent.com/-7KlvNSQGIig/V4MjjvFevGI/AAAAAAAACY4/yq7hjxId78AykzmS4CwX-MBbD3fz1X0agCL0B/w561-h379-no/Screen%2BShot%2B2016-07-11%2Bat%2B11.37.59%2BAM.png)

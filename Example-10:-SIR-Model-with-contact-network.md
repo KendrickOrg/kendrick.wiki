@@ -1,0 +1,52 @@
+## The SIR with a contact network
+We consider here a simple SIR model (with two transitions, S-->I with rate: beta*I/N and I-->R with rate gamma). In a mixing population, each individual has the same probability to contact all others. If we consider a contact network between individuals of the population, an individual may contact a few other individuals. 
+
+## The contact network
+A network is a graph with nodes and edges. In the individual contact network model, a node represents an individual and an edge indicates a contact between two individuals. In the general case, we consider a node is a sub-population (the population is divided by the equivalence relation R: aRb = (a.node == b.node)). In each node, we consider an individual contacts all others of the same node (so a node is homogeneously mixed).
+
+The probability of infection (or the force of infection) of a susceptible in a contact network model is formulated by the number of infectious individuals having contact with itself.
+
+There are several commonly considered topology for a network of contacts: #random ([Erdos Renyi random graph](http://en.wikipedia.org/wiki/Erdős–Rényi_mode)), #scalefree ([Barabasi Albert graph](https://en.wikipedia.org/wiki/Barabási–Albert_model)), #smallworld ([Watts and Strogatz model](http://en.wikipedia.org/wiki/Watts_and_Strogatz_model))
+
+## The Kendrick script of the SIR contact network model:
+```smalltalk
+|model network spatialConcern sirConcern simulator db f|
+model := KEModel new population: (KEPopulation size: 100).
+
+sirConcern := KEConcern new.
+sirConcern addAttribute: #status value: #(S I R).
+sirConcern addParameters: { #beta. #gamma. #lambda }.
+sirConcern addTransitionFrom: { #status->#S } to: { #status->#I } probability: 'lambda'.
+sirConcern addTransitionFrom: { #status->#I } to: { #status->#R } probability: 'gamma'.
+
+spatialConcern := KEConcern new.
+network := KEContactNetwork nodes: 100 topology: { #random. #p->1 }.
+spatialConcern addParameter: #network value: network.
+spatialConcern addAttribute: #node value: network allContacts.
+
+model integrate: sirConcern.
+model integrate: spatialConcern.
+
+model atParameter: #lambda assignValue: [ :aModel||node|
+	node := aModel currentCompartment at: #node.
+	((aModel atParameter: #network) contactsOf: {aModel. #node->node. #status->#I})*(aModel atParameter: #beta)/(aModel atParameter: #N)
+	 ].
+model atParameter: #beta assignValue: 1.
+model atParameter: #gamma assignValue: 0.1.
+
+1 to: 99 do: [:i| model atCompartment: {#status->#S. #node->i asString asSymbol} put: 1].
+model atCompartment: { #status->#I. #node->#'100' } put: 1.
+
+simulator := KESimulator new: #IBM from: 0.0 to: 50 step: 0.1.
+simulator executeOn: model.
+f := [:name| |d tmp|
+		tmp := (simulator timeSeriesAt: name) collect: [ :e| e value ].
+		d := OrderedCollection new.
+		1 to: tmp first data size do: [ :k| d add: (tmp collect: [:e| e data at: k]) sum ].
+		(KETimeSeries from: d withIndex: tmp first index) compartment: (STON fromString: name)
+		].
+db := KEDiagramBuilder new data: { (f value: '{#status:#I}') }.
+db open.
+```
+
+![Infectious dynamics obtained by applying the individual-based simulation on the model](https://plus.google.com/photos/103497140822964363492/albums/6305922997825463201/6305923000090672226)

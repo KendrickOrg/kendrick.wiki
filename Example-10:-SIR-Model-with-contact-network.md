@@ -29,7 +29,9 @@ model integrate: spatialConcern.
 
 model atParameter: #lambda assignValue: [ :aModel||node|
 	node := aModel currentCompartment at: #node.
-	((aModel atParameter: #network) contactsOf: {aModel. #node->node. #status->#I})*(aModel atParameter: #beta)/(aModel atParameter: #N)
+	((aModel atParameter: #network) 
+            contactsOf: {aModel. #node->node. #status->#I})
+        *(aModel atParameter: #beta)/(aModel atParameter: #N)
 	 ].
 model atParameter: #beta assignValue: 1.
 model atParameter: #gamma assignValue: 0.1.

@@ -66,7 +66,8 @@ db open
 
 ![The network of contacts](https://lh3.googleusercontent.com/-yqAQcIBAwdk/V4Sh2bHhMBI/AAAAAAAACZk/IfqOUmZMabkUnoGKz8BCXYkaOuA6cgFgwCL0B/w617-h500-no/Screen%2BShot%2B2016-07-12%2Bat%2B11.20.36%2BAM.png)
 
-## In the second model, we study each node of the network as a spatial subpopulation. In a node, an individual contacts all others (a node is supposed to be homogeneous). 
+## Node of the contact network as a spatial subpopulation
+We study each node of the network as a spatial subpopulation. In a node, an individual contacts all others (a node is supposed to be homogeneous). 
 ```smalltalk
 |model network spatialConcern sirConcern simulator db f|
 model := KEModel new population: (KEPopulation size: 1000).

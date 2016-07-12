@@ -52,3 +52,5 @@ db open.
 ```
 
 ![Infectious dynamics obtained by applying the individual-based simulation on the model](https://lh5.googleusercontent.com/-7KlvNSQGIig/V4MjjvFevGI/AAAAAAAACY4/yq7hjxId78AykzmS4CwX-MBbD3fz1X0agCL0B/w561-h379-no/Screen%2BShot%2B2016-07-11%2Bat%2B11.37.59%2BAM.png)
+
+![The network of contacts](https://lh3.googleusercontent.com/-yqAQcIBAwdk/V4Sh2bHhMBI/AAAAAAAACZk/IfqOUmZMabkUnoGKz8BCXYkaOuA6cgFgwCL0B/w617-h500-no/Screen%2BShot%2B2016-07-12%2Bat%2B11.20.36%2BAM.png)

@@ -9,6 +9,9 @@ The probability of infection (or the force of infection) of a susceptible in a c
 There are several commonly considered topology for a network of contacts: #random ([Erdos Renyi random graph](http://en.wikipedia.org/wiki/Erdős–Rényi_mode)), #scalefree ([Barabasi Albert graph](https://en.wikipedia.org/wiki/Barabási–Albert_model)), #smallworld ([Watts and Strogatz model](http://en.wikipedia.org/wiki/Watts_and_Strogatz_model))
 
 ## The Kendrick script of the SIR contact network model:
+The network of contacts is studied at individual-level, each node is corresponding to an individual in the population.
+We specify the model by composing two concerns: a spatial concern and a SIR concern.
+The probability of infection (lambda) that should take into account the number of infectious contacts of each individual is specified through functional transition rate.
 ```smalltalk
 |model network spatialConcern sirConcern simulator db f|
 model := KEModel new population: (KEPopulation size: 100).
@@ -20,7 +23,7 @@ sirConcern addTransitionFrom: { #status->#S } to: { #status->#I } probability: '
 sirConcern addTransitionFrom: { #status->#I } to: { #status->#R } probability: 'gamma'.
 
 spatialConcern := KEConcern new.
-network := KEContactNetwork nodes: 100 topology: { #random. #p->1 }.
+network := KEContactNetwork nodes: 100 topology: { #random. #p->0.02 }.
 spatialConcern addParameter: #network value: network.
 spatialConcern addAttribute: #node value: network allContacts.
 
@@ -33,7 +36,7 @@ model atParameter: #lambda assignValue: [ :aModel||node|
             contactsOf: {aModel. #node->node. #status->#I})
         *(aModel atParameter: #beta)/(aModel atParameter: #N)
 	 ].
-model atParameter: #beta assignValue: 1.
+model atParameter: #beta assignValue: 100.
 model atParameter: #gamma assignValue: 0.1.
 
 1 to: 99 do: [:i| model atCompartment: {#status->#S. #node->i asString asSymbol} put: 1].
@@ -49,6 +52,14 @@ f := [:name| |d tmp|
 		].
 db := KEDiagramBuilder new data: { (f value: '{#status:#I}') }.
 db open.
+db := KENetworkBuilder new
+	data: simulator allTimeSeries;
+        network: (model atParameter: #network);
+	status: #(#S #I #R);
+	colors: #(#green #red #blue);
+	viewDataAtTime: 12.5;
+	legend: 'random network, p = 0.02'.
+db open
 ```
 
 ![Infectious dynamics obtained by applying the individual-based simulation on the model](https://lh5.googleusercontent.com/-7KlvNSQGIig/V4MjjvFevGI/AAAAAAAACY4/yq7hjxId78AykzmS4CwX-MBbD3fz1X0agCL0B/w561-h379-no/Screen%2BShot%2B2016-07-11%2Bat%2B11.37.59%2BAM.png)

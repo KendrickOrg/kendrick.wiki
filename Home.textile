@@ -25,4 +25,4 @@ In order to facilitate the usages of domain experts in epidemiological modelling
 ```
 * "How to install and build Kendrick":https://github.com/UMMISCO/Kendrick/wiki/How-to-install-and-build-Kendrick
 * "Syntax of Kendrick":https://github.com/UMMISCO/Kendrick/wiki/Syntax-of-Kendrick
-* "Examples of using Kendrick in epidemiological modelling":https://github.com/UMMISCO/Kendrick/wiki/Examples-of-specifying-epidemiological-models-in-Kendrick
+* "How to specify epidemiological models in Kendrick":https://github.com/UMMISCO/kendrick/wiki/How-to-specify-epidemiological-models-in-Kendrick

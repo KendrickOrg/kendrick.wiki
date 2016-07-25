@@ -4,7 +4,7 @@
 * [Example 4: Spatial model with two species](https://github.com/UMMISCO/kendrick/wiki/Example-4:-Spatial-model-with-two-species)
 * [Example 5: Spatial model with two species considering the quarantine strategy](https://github.com/UMMISCO/kendrick/wiki/Example-5:-Spatial-model-with-two-species-considering-the-quarantine-strategy)
 
-To run these examples, after installing Kendrick, open it. Right click at anywhere to access the main menu of Pharo/Mosse, then choose Workspace to open the editor window.
+To run these examples, after installing Kendrick, open it. Right click at anywhere to access the main menu of Pharo/Moose, then choose Workspace to open the editor window.
 
 In this editor, copy the code of the model and execute. Make sure that all variables have to be declared at the top of the script. Then, select all the script and right click to choose Do it.
 

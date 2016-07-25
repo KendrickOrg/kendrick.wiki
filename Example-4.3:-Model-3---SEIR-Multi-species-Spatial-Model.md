@@ -155,6 +155,7 @@ simulator := KESimulator new: #RungeKutta from: 0 to: 500 step: 1.
 ![](https://lh6.googleusercontent.com/-nDfkCGxfTCU/VpjUnF9lKcI/AAAAAAAACOM/U4SoaQTkBvk/w622-h501-no/Screen%2BShot%2B2016-01-07%2Bat%2B7.35.35%2BPM.png)
 
 ## The model specified with new syntax
+```smalltalk
 Concern SEIRS
     attribute: #(status -> S E I R);
     parameters: #(beta lambda gamma mu sigma nu);
@@ -214,3 +215,4 @@ Visualization InfluenzaViz diagram
     legendTitle: 'Infectious';
     legends: #('humans' 'birds');
     xLabel: 'Time (days)'.
+```

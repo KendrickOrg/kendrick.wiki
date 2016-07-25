@@ -215,4 +215,8 @@ Visualization InfluenzaViz diagram
     legendTitle: 'Infectious';
     legends: #('humans' 'birds');
     xLabel: 'Time (days)'.
+
+Visualization InfluenzaViz2 map
+    for: 'InfluenzaSim';
+    data: #(country I_bird_country peakOfEpidemic).
 ```

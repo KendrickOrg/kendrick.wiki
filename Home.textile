@@ -23,6 +23,5 @@ In order to facilitate the usages of domain experts in epidemiological modelling
 	      to: '{#status: #R}' 
 	      probability: [ :m | m atParameter: #gamma ].
 ```
-* "How to install and build Kendrick":https://github.com/UMMISCO/Kendrick/wiki/How-to-install-and-build-Kendrick
 * "Syntax of Kendrick":https://github.com/UMMISCO/Kendrick/wiki/Syntax-of-Kendrick
 * "How to specify epidemiological models in Kendrick":https://github.com/UMMISCO/kendrick/wiki/How-to-specify-epidemiological-models-in-Kendrick

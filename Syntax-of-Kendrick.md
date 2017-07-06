@@ -1,1 +1,1 @@
-Please refer to the [Documentation of Kendrick](https://github.com/SergeStinckwich/KendrickBook/tree/master/book-result)
+As Kendrick is an embedded DSL for epidemiology, its syntax is based on the host-language: Smalltalk.

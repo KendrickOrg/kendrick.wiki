@@ -30,6 +30,6 @@ Simulation MeaslesRKSim rungeKutta
 Visualization MeaslesDiagramViz diagram 
 	for: 'MeaslesRKSim';
 	xLabel: 'Time'
-````
+```
 * "Syntax of Kendrick":https://github.com/UMMISCO/Kendrick/wiki/Syntax-of-Kendrick
 * "How to specify epidemiological models in Kendrick":https://github.com/UMMISCO/kendrick/wiki/How-to-specify-epidemiological-models-in-Kendrick

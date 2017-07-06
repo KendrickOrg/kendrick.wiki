@@ -1,1 +1,0 @@
-Matlab Code of some Kendrick Models

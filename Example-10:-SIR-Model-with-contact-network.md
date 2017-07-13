@@ -16,13 +16,13 @@ The probability of infection (lambda) that should take into account the number o
 |model network spatialConcern sirConcern simulator db f|
 model := KEModel new population: (KEPopulation size: 100).
 
-sirConcern := KEConcern new.
+sirConcern := KEModelPart new.
 sirConcern addAttribute: #status value: #(S I R).
 sirConcern addParameters: { #beta. #gamma. #lambda }.
 sirConcern addTransitionFrom: { #status->#S } to: { #status->#I } probability: 'lambda'.
 sirConcern addTransitionFrom: { #status->#I } to: { #status->#R } probability: 'gamma'.
 
-spatialConcern := KEConcern new.
+spatialConcern := KEModelPart new.
 network := KEContactNetwork nodes: 100 topology: { #random. #p->0.02 }.
 spatialConcern addParameter: #network value: network.
 spatialConcern addAttribute: #node value: network allContacts.
@@ -72,13 +72,13 @@ We study each node of the network as a spatial subpopulation. In a node, an indi
 |model network spatialConcern sirConcern simulator db f|
 model := KEModel new population: (KEPopulation size: 1000).
 
-sirConcern := KEConcern new.
+sirConcern := KEModelPart new.
 sirConcern addAttribute: #status value: #(S I R).
 sirConcern addParameters: { #beta. #gamma. #lambda }.
 sirConcern addTransitionFrom: { #status->#S } to: { #status->#I } probability: 'lambda'.
 sirConcern addTransitionFrom: { #status->#I } to: { #status->#R } probability: 'gamma'.
 
-spatialConcern := KEConcern new.
+spatialConcern := KEModelPart new.
 network := KEContactNetwork nodes: 10 topology: { #random. #p->0.2 }.
 spatialConcern addParameter: #network value: network.
 spatialConcern addAttribute: #node value: network allContacts.

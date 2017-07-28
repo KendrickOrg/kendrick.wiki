@@ -97,7 +97,7 @@ model atParameter: #gamma assignValue: 0.1.
 model atCompartment: { #status->#I. #node->#'1' } put: 1.
 model atCompartment: { #status->#S. #node->#'1' } put: 99.
 
-simulator := KESimulator new: #IBM from: 0.0 to: 50 step: 0.1.
+simulator := KESimulator new: #IBM from: 0.0 to: 50 by: 0.1.
 simulator executeOn: model.
 db := KENetworkBuilder new 
 	data: simulator allTimeSeries; 

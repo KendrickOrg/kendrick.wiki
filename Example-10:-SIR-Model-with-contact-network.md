@@ -100,7 +100,7 @@ model atCompartment: { #status->#S. #node->#'1' } put: 99.
 simulator := KESimulator new: #IBM from: 0.0 to: 50 by: 0.1.
 simulator executeOn: model.
 db := KENetworkBuilder new 
-	data: simulator allTimeSeries; 
+	data: simulator timeSeries; 
 	network: (model atParameter: #network);
  	status: #(I); viewDataAtTime: 50.
 db open

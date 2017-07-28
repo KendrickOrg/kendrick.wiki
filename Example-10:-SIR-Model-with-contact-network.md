@@ -69,7 +69,7 @@ db open
 ## Node of the contact network as a spatial subpopulation
 We study each node of the network as a spatial subpopulation. In a node, an individual contacts all others (a node is supposed to be homogeneous). 
 ```smalltalk
-|model network spatialConcern sirConcern simulator db f|
+|model network spatialConcern sirConcern simulator db|
 model := KEModel new population: (KEPopulation size: 1000).
 
 sirConcern := KEModelPart new.

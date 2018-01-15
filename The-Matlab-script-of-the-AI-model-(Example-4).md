@@ -1,12 +1,6 @@
 ```matlab
 %global parameters
-global mu;
-global N;
-global nu; 
-global sigma;
-global gamma;
-global rho;
-global beta;
+global mu gamma beta N nu sigma rho np ns;
 np=5;ns=2;
 N=repmat([500 5000],np,1);
 mu=repmat([0.000365 0.00137],np,1);
@@ -14,7 +8,7 @@ sigma=repmat([0.5 0.67],np,1);
 gamma=repmat([0.25 0.233],np,1);
 nu=repmat(0.00274,np,ns);
 %topology matrix between regions
-top = circshift(eye(np),[0 1]);
+top = [0 1 0 1 1;1 0 1 1 1;0 1 0 1 0;1 1 1 0 0;1 1 0 0 0];
 rho=cat(3,top*0.03,top*0.1);%matrix 5x5x2
 beta=repmat([0 0.21;0 0.42],[1 1 5]);%matrix 2x2x5
 %initialize cardinality of compartments
@@ -38,13 +32,7 @@ xlabel('Time');
 ylabel('Total Infectious');
 
 function res=rightSideAIModel(t, pop)
-global mu;
-global N;
-global nu; 
-global sigma;
-global gamma;
-global rho;
-global beta;
+global mu gamma beta N nu sigma rho np ns;
 np=5;ns=2;
 S=reshape(pop(1:np*ns),[np ns]);
 E=reshape(pop(np*ns+1:2*np*ns),[np ns]);

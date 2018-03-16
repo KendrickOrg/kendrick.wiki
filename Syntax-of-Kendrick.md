@@ -33,3 +33,33 @@ Composition SIRTwoSpecies
    concern: 'SIR';
    concern: 'TwoSpecies'.
 ``` 
+3. Specifying scenarios to use Kendrick models
+This phase is called instantiation phase when specifying Kendrick model in which we assign values to parameters and assign initial values to compartments (initializing the population). The scenarios of Kendrick then will be used in simulation to do experimentations.
+```smalltalk
+Scenario SIRTwoSpeciesParams
+   on: 'SIRTwoSpecies';
+   populationSize: 5500;
+   S_species: #(500 4990);
+   I_species: #(0 10);
+   mu_species: #(0.000365 0.00137);
+   beta_species: #(#(0 0.21) #(0 0.42));
+   gamma_species: #(0.25 0.233);
+   lambda: #(beta*I/N sum);
+   N: #(species).
+```
+We can have multiple scenarios, i.e., two scenarios: the one for population specification and the other for parameter specification. 
+```smalltalk
+Scenario SIRTwoSpeciesParams
+   on: 'SIRTwoSpecies';
+   mu_species: #(0.000365 0.00137);
+   beta_species: #(#(0 0.21) #(0 0.42));
+   gamma_species: #(0.25 0.233);
+   lambda: #(beta*I/N sum);
+   N: #(species).
+
+Scenario SIRTwoSpeciesPop
+   on: 'SIRTwoSpecies';
+   populationSize: 5500;
+   S_species: #(500 4990);
+   I_species: #(0 10).
+```

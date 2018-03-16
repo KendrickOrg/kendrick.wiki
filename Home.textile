@@ -14,8 +14,7 @@ KendrickModel SEIR
 	).
 
 Composition Measles
-        model: 'Measles';
-        concern: 'SEIR'.
+        model: 'SEIR'.
 
 Scenario MeaslesParams
         on: 'Measles';

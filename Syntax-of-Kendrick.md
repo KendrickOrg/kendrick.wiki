@@ -26,3 +26,10 @@ A concern may contains no transitions or params, like:
 KendrickModel TwoSpecies
    attribute: #(species -> human bird).
 ```
+2. Combining concerns to create new a concern/model
+```smalltalk
+Composition SIRTwoSpecies
+   model: 'SIRTwoSpecies';
+   concern: 'SIR';
+   concern: 'TwoSpecies'.
+``` 

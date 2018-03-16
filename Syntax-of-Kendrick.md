@@ -11,3 +11,18 @@ KendrickModel SIR
         status -- mu --> Empty.
         Empty -- mu --> S.).
 ```
+It is also possible to using equation-based syntax to define Kendrick concern
+```smalltalk
+KendrickModel SIR
+   attribute: #(status -> S I R);
+   parameters: #(beta lambda gamma mu);
+   equations: #(
+        S:t = mu*N - beta*S*I - mu*S -- lambda --> I.
+        I:t = beta*S*I - gamma*I - mu*I.
+        R:t = gamma*I - mu*R.).
+```
+A concern may contains no transitions or params, like:
+```smalltalk
+KendrickModel TwoSpecies
+   attribute: #(species -> human bird).
+```

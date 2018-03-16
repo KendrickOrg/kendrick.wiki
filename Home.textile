@@ -1,9 +1,9 @@
 Kendrick is a "Domain-Specific Language":https://en.wikipedia.org/wiki/Domain-specific_language and Simulation Plaform for mathematical epidemiology modeling. The documentation herein will provide all the information necessary to understand how to use Kendrick in order to build, use and analyze epidemiological models. Kendrick is named following the person who has successfully used compartmental model in modelling the propagation of infectious diseases. Kendrick is specifically an embedded language inside the host language Smalltalk, which is integrated in the platform "Pharo/Moose":http://www.moosetechnology.org - an open source platform for software development and data analysis. In fact, Kendrick is developed by using a set of available tools of Moose such as: PetitParser, Roassal, Scismalltalk, STON. Such tools help to build the own parser of Kendrick and to visualise the simulation results. 
 
-In order to facilitate the usages of domain experts in epidemiological modelling without programming, the textual DSL Kendrick allows to easily specify a compartmental model of epidemics and to simulate it through deterministic, stochastic or individual-based formalisms. The example below defines a measles model (a SEIR model) with Kendrick language. The model is then run with a deterministic simulator (using RungeKutta 4th method):
+In order to facilitate the usages of domain experts in epidemiological modelling without programming, the textual DSL Kendrick allows to easily specify a compartmental model of epidemics and to simulate it through deterministic, stochastic or individual-based formalisms. The example below defines a measles model (a SEIR model) with Kendrick language. The model is then run with a deterministic simulator (using RungeKutta 4th method). The script following is used in the version 
  
 ```Smalltalk
-ModelComponent	Measles
+KendrickModel SEIR
 	attribute: #(status -> S E I R);
 	parameters: #(beta gamma mu sigma); 
 	equations: #(
@@ -11,18 +11,24 @@ ModelComponent	Measles
            E:t=beta*S*I - sigma*E - mu*E.
            I:t=sigma*E - gamma*I - mu*I.
            R:t=gamma*I - mu*R.
-	);
-	population: 100000;
+	).
+
+Composition Measles
+        model: 'Measles';
+        concern: 'SEIR'.
+
+Scenario MeaslesParams
+        on: 'Measles';
+        populationSize: 100000;
 	S: 99999;
 	I: 1;
-	others: 0;
 	beta: 0.0000214;
 	gamma: 0.143;
 	mu: 0.0000351;
 	sigma: 0.125.	
 		
 Simulation MeaslesRKSim rungeKutta
-	forModel: 'Measles';
+	scenarios: #(MeaslesParams);
 	from: 0.0; 
 	to: 150; 
 	step: 1.
@@ -30,6 +36,6 @@ Simulation MeaslesRKSim rungeKutta
 Visualization MeaslesDiagramViz diagram 
 	for: 'MeaslesRKSim';
 	xLabel: 'Time';
-        view
+        exportToPng.
 ```
 * "Syntax of Kendrick":https://github.com/UMMISCO/Kendrick/wiki/Syntax-of-Kendrick

@@ -102,6 +102,7 @@ Composition Influenza
    lambda: #(beta*I/N sum).
 ```
 5. Spatial Entities
+
 In order to simplify the specification of spatial concerns, we have developed some entities for example: Map, Network. Other entities may be considered in future to enable different kinds of spatial models in epidemiology (i.e., meta-population or patch models, network models, household models etc.). 
 ```smalltalk
 Map IndoChina

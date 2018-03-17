@@ -17,7 +17,7 @@ KendrickModel SIR
    attribute: #(status -> S I R);
    parameters: #(beta lambda gamma mu);
    equations: #(
-        S:t = mu*N - beta*S*I - mu*S -- lambda --> I.
+        S:t = mu*N - beta*S*I - mu*S.
         I:t = beta*S*I - gamma*I - mu*I.
         R:t = gamma*I - mu*R.).
 ```
@@ -29,9 +29,8 @@ KendrickModel TwoSpecies
 2. Combining concerns to create new a concern/model
 ```smalltalk
 Composition SIRTwoSpecies
-   model: 'SIRTwoSpecies';
-   concern: 'SIR';
-   concern: 'TwoSpecies'.
+   model: 'SIR';
+   model: 'TwoSpecies'.
 ``` 
 3. Specifying scenarios to use Kendrick models
 This phase is called instantiation phase when specifying Kendrick model in which we assign values to parameters and assign initial values to compartments (initializing the population). The scenarios of Kendrick then will be used in simulation to do experimentations.
@@ -47,7 +46,7 @@ Scenario SIRTwoSpeciesParams
    lambda: #(beta*I/N sum);
    N: #(species).
 ```
-We can have multiple scenarios, i.e., two scenarios: the one for population specification and the other for parameter specification. 
+We can have multiple scenarios specified for one model, i.e., two scenarios: the first one for population specification and the second one for parameter specification. 
 ```smalltalk
 Scenario SIRTwoSpeciesParams
    on: 'SIRTwoSpecies';
@@ -62,4 +61,33 @@ Scenario SIRTwoSpeciesPop
    populationSize: 5500;
    S_species: #(500 4990);
    I_species: #(0 10).
+```
+3. Specifying simulation and visualization for experimenting Kendrick models
+```smalltalk
+Simulation SIRTwoSpeciesSim1 rungeKutta
+  scenarios: #(SIRTwoSpeciesParams SIRTwoSpeciesPop);
+  from: 0;
+  to: 500;
+  step: 1.
+
+Visualization SIRTwoSpeciesViz diagram 
+  for: 'SIRTwoSpeciesSim1';
+  xLabel: 'Time (days)';
+  exportToPng.
+```
+It is possible to create different kinds of visualization for one simulation i.e., diagram, map etc. 
+
+4. Assigning values to parameters of Kendrick models
+It is important to note that we can assign values to parameters of Kendrick concern/model in any of three phases: the definition phase (1), the composition phase (2) and the instantiation phase (3). For example:
+```smalltalk
+KendrickModel SIR
+   attribute: #(status -> S I R);
+   parameters: #(beta gamma mu);
+   equations: #(
+        S:t = mu*N - beta*S*I - mu*S.
+        I:t = beta*S*I - gamma*I - mu*I.
+        R:t = gamma*I - mu*R.);
+   beta: 0.001;
+   gamma: 0.1;
+   mu: 0.05.
 ```

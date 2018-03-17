@@ -78,16 +78,46 @@ Visualization SIRTwoSpeciesViz diagram
 It is possible to create different kinds of visualization for one simulation i.e., diagram, map etc. 
 
 4. Assigning values to parameters of Kendrick models
-It is important to note that we can assign values to parameters of Kendrick concern/model in any of three phases: the definition phase (1), the composition phase (2) and the instantiation phase (3). For example:
+It is important to note that we can assign values to parameters of Kendrick concern/model in any of three phases: the definition phase (1), the composition phase (2) and the instantiation phase (3). 
+
+For example:
 ```smalltalk
 KendrickModel SIR
    attribute: #(status -> S I R);
-   parameters: #(beta gamma mu);
+   parameters: #(beta lambda gamma mu);
    equations: #(
-        S:t = mu*N - beta*S*I - mu*S.
-        I:t = beta*S*I - gamma*I - mu*I.
+        S:t = mu*N - lambda*S - mu*S.
+        I:t = lambda*S - gamma*I - mu*I.
         R:t = gamma*I - mu*R.);
    beta: 0.001;
    gamma: 0.1;
-   mu: 0.05.
+   mu: 0.05;
+   lambda: #(beta*I/N).
 ```
+
+```smalltalk
+Composition Influenza
+   model: SIR;
+   model: TwoSpecies;
+   lambda: #(beta*I/N sum).
+```
+5. Spatial Entities
+In order to simplify the specification of spatial concerns, we have developed some entities for example: Map, Network. Other entities may be considered in future to enable different kinds of spatial models in epidemiology (i.e., meta-population or patch models, network models, household models etc.). 
+```smalltalk
+Map IndoChina
+   for: #(country -> MyanmarBurma Cambodia Laos Thailand Vietnam);
+   borders: #(
+      #(0 0 0 1 0)
+      #(0 0 0 0 1)
+      #(1 0 0 0 0)
+      #(0 1 0 0 0)
+      #(0 0 1 0 0)
+   ).
+```
+This script specifies a map of 5 countries in IndoChina region based on the geographical borders between countries. We then use it to define the spatial concern as follows:
+```smalltalk
+KendrickModel Spatial
+   maps: 'IndoChina';
+   withTransitionRate: #(rho).
+```
+Here we assume that the transition rate between each pair of countries is rho. It is also possible to define for each transition a different rate, i.e., CountryA -- rate --> CountryB.

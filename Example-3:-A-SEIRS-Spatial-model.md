@@ -9,7 +9,7 @@ The system of ODEs represents the SEIRS model is following:
 
 ![](https://lh5.googleusercontent.com/-pB5s0RUrgcw/VpjPmfr_iuI/AAAAAAAACLw/7isHfSkfiGE/w294-h176-no/Screen%2BShot%2B2016-01-15%2Bat%2B5.52.26%2BPM.png)
 
-This model can be specified through two concerns: spatial concern and SEIRS concern
+This model can be specified through two concerns: spatial concern and SEIRS concern. In the next section, we specify this model using the core API syntax of the Kendrick language. The model using Kendrick DSL will be presented after.
 
 ## Definition of the spatial concern
 Suppose that the population is distributed on 5 patches organised in a ring, patch i connects to patch i+1 and patch n connect to patch 1.
@@ -178,74 +178,66 @@ We will integrate two concerns defined above in the model and then specify inter
 
 ![](images/example3.png)
 
-## Specification of the spatial SEIRS model in new syntax
+## Specification of the spatial SEIRS model Kendrick DSL syntax:
 ```smalltalk
-KendrickModel SEIRS
-	population: 5000;
-	attribute: #(status -> S  E  I  R);
-	parameters: #(beta lambda sigma gamma mu v);
-	lambda: #(beta*I/N);
+KendrickModel SIR
+	attribute: #(status -> S I R);
+	parameters: #(beta lambda gamma mu);
 	transitions: #(
-		S -- lambda --> E.
-		E -- sigma --> I.
+		S -- lambda --> I.
 		I -- gamma --> R.
-		R -- v --> S.
 		status -- mu --> Empty.
-		Empty -- mu --> S.
-	);
-	S: 4999;
-	I: 1;
-	v: 0;
-	mu: 0.0000351;
-	sigma: 0.125;
-	gamma: 0.143;
-	beta: 2.14.
-	
-Simulation SEIRSRKSim rungeKutta
-	forModel: 'SEIRS';
-	from: 0; 
-	to: 365; 
-	step: 1.
-	
-(Visualization SEIRSRKViz diagram 
-	for: 'SEIRSRKSim';
-	xLabel: 'Time (days)') open.
-	
-Concern Spatial
+		Empty -- mu --> S.).
+
+KendrickModel SEIRS
+	extends: 'SIR';
+	parameters: #(sigma nu);
+	delay: #(sigma , S -- lambda --> I  , E);
+	addTransition:	#(R -- nu --> S.);
+	addTransition: #(E -- mu --> Empty.).
+
+KendrickModel Spatial1
 	attribute: #(patch -> 1  2  3  4  5);
 	parameters: #(rho);
-	rho: 0.03;
 	transitions: #(
 		1 -- rho --> 2.
 		2 -- rho --> 3.
 		3 -- rho --> 4.
 		4 -- rho --> 5.
-		5 -- rho --> 1.
-	).
-	
-Composition SEIRSSpatial
-	model: 'SEIRS';
-	concern: 'Spatial';
-	beta_patch: #(0.75 0.5 0.5 0.5 0.5);
-	N: #(patch);
-	lambda: #(beta*I_patch/N);
-	v: 0.00274;
-	mu: 0.0000365;
-	sigma: 0.5;
-	gamma: 0.25; 
+		5 -- rho --> 1.).
+
+Composition SEIRSpatial
+	model: 'Spatial1';
+	model: 'SEIRS'.
+
+Scenario SEIRSpatialPopulation
+	on: 'SEIRSpatial';
+	populationSize: 5000;
 	S_patch: #(900 1000 1000 1000 1000);
 	I_patch: #(100 0 0 0 0).
+
+Scenario SEIRSpatialParameters
+	on: 'SEIRSpatial';
+        beta_patch: #(0.75 0.5 0.5 0.5 0.5);
+	N: #(patch);
+	lambda: #(beta*I_patch/N);
+	mu: 0.0000365;
+	sigma: 0.5;
+	gamma: 0.25;
+	rho: 0.03;
+	nu: 0.00274.
 	
-Simulation SEIRSRKSim rungeKutta
-	for: 'SEIRSSpatial';
+Simulation SEIRSSpatialRK rungeKutta
+	scenarios: #(SEIRSpatialPopulation SEIRSpatialParameters);
 	from: 0; 
 	to: 500; 
 	step: 1.
 	
-(Visualization SEIRSRKViz diagram 
-	for: 'SEIRSRKSim';
+Visualization SEIRSSpatialViz diagram 
+	for: 'SEIRSSpatialRK';
 	data: #(I_patch);
 	legends: #('patch 1' 'patch 2' 'patch 3' 'patch 4' 'patch 5');
 	legendTitle: 'Infectious';
-	xLabel: 'Time (days)') open.
+	xLabel: 'Time (days)';
+        exportToPng.
 ```

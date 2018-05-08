@@ -182,7 +182,7 @@ The script of the model:
 
 ##The model specified with the new syntax
 ```smalltalk
-Concern SEIRS
+KendrickModel SEIRS
     attribute: #(status -> S E I R);
     parameters: #(beta lambda gamma mu sigma nu);
     lambda: #(beta*I/N);
@@ -194,23 +194,23 @@ Concern SEIRS
         status -- mu --> Empty.
         Empty -- mu --> S.).
 
-Concern MultiSpecies
+KendrickModel MultiSpecies
     attribute: #(species -> human bird).
 
-Map SoutheastAsia
-    countries: #(MyanmarBurma Cambodia Laos Thailand Vietnam);
-    routesFrom: #Thailand toAll: #(Cambodia);
-    routesFrom: #Cambodia toAll: #(Vietnam);
-    routesFrom: #Vietnam toAll: #(Laos);
-    routesFrom: #Laos toAll: #(MyanmarBurma);
-    routesFrom: #MyanmarBurma toAll: #(Thailand);
-    routesToTransitions: 'rho'.
+Map IndoChina
+    for: #(country -> Thailand Laos Vietnam Cambodia MyanmarBurma);
+    borders: #(
+        #(0 1 0 1 1)
+        #(1 0 1 1 1)
+        #(0 1 0 1 0)
+        #(1 1 1 0 0)
+        #(1 1 0 0 0)).
 
-Concern Spatial
-    from: SoutheastAsia;
-    parameters: #(rho).
+KendrickModel Spatial
+    maps: 'IndoChina';
+    withTransitionRate: #(rho).
 
-Concern SEIRSQ
+KendrickModel SEIRSQ
     extends: 'SEIRS';
     parameters: #(delta epsilon);
     addStatus: #(Q);
@@ -220,9 +220,9 @@ Concern SEIRSQ
     lambda: #(beta*I/(N-Q)).
 
 Composition Influenza
-    concern: 'SEIRSQ';
-    concern: 'MultiSpecies';
-    concern: 'Spatial'.
+    model: 'SEIRSQ';
+    model: 'MultiSpecies';
+    model: 'Spatial'.
 
 Scenario Scr1
     on: 'Influenza';

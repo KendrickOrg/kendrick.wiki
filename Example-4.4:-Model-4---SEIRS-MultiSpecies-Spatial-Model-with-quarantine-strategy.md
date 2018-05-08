@@ -180,7 +180,7 @@ The script of the model:
 	dB open.
 ```
 
-##The model specified with the new syntax
+## The model specified with the new syntax
 ```smalltalk
 KendrickModel SEIRS
     attribute: #(status -> S E I R);

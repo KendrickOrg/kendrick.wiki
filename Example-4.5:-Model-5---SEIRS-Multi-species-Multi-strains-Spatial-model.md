@@ -1,6 +1,6 @@
 From the Model 3, we create the model 5 by defining a multi-strains concern and apply it to the Model 3.
 ```smalltalk
-Concern SEIRS
+KendrickModel SEIRS
     attribute: #(status -> S E I R);
     parameters: #(beta lambda gamma mu sigma nu);
     lambda: #(beta*I/N);
@@ -12,11 +12,11 @@ Concern SEIRS
         status -- mu --> Empty.
         Empty -- mu --> S.).
 
-Concern TwoStrains
+KendrickModel TwoStrains
 	extends: 'SEIRS';
 	splitStatus: #(I strains #(1 2)).
 
-Concern MultiSpecies
+KendrickModel MultiSpecies
 	attribute: #(species -> human bird).
 
 Map SoutheastAsia
@@ -28,14 +28,14 @@ Map SoutheastAsia
     routesFrom: #MyanmarBurma toAll: #(Thailand);
     routesToTransitions: 'rho'.
 
-Concern Spatial
+KendrickModel Spatial
     from: SoutheastAsia;
     parameters: #(rho).
 
 Composition Influenza
-	concern: 'TwoStrains';
-	concern: 'MultiSpecies';
-        concern: 'Spatial'.
+	model: 'TwoStrains';
+	model: 'MultiSpecies';
+        model: 'Spatial'.
 
 Scenario Scr1
 	on: 'Influenza';

@@ -1,6 +1,6 @@
-Model 2 is created by applying a multi-species concern to Model 1
+Model 2 is created by composing the SEIRS concern and the multi-species concern.
 ```smalltalk
-Concern SEIRS
+KendrickModel SEIRS
     attribute: #(status -> S E I R);
     parameters: #(beta lambda gamma mu sigma nu);
     lambda: #(beta*I/N);
@@ -12,12 +12,12 @@ Concern SEIRS
         status -- mu --> Empty.
         Empty -- mu --> S.).
 
-Concern MultiSpecies
+KendrickModel MultiSpecies
     attribute: #(species -> human bird).
 
 Composition SEIRSInfluenza
-    concern: 'SEIRS';
-    concern: 'MultiSpecies'.
+    model: 'SEIRS';
+    model: 'MultiSpecies'.
 
 Scenario Scr1
     on: 'Influenza';

@@ -12,6 +12,7 @@ There are several commonly considered topology for a network of contacts: #rando
 The network of contacts is studied at individual-level, each node is corresponding to an individual in the population.
 We specify the model by composing two concerns: a spatial concern and a SIR concern.
 The probability of infection (lambda) that should take into account the number of infectious contacts of each individual is specified through functional transition rate.
+The code below is used the Kendrick API. We consider further developping a DSL targeted to network models in order to simplify the specification and make it more accessible for epidemiologists.
 ```smalltalk
 |model network spatialConcern sirConcern simulator db f|
 model := KEModel new population: (KEPopulation size: 100).

@@ -1,6 +1,6 @@
 The SEIRS model is specified in Kendrick as below:
 ```smalltalk
-Concern SEIRS
+KendrickModel SEIRS
     attribute: #(status -> S E I R);
     parameters: #(beta lambda gamma mu sigma nu);
     lambda: #(beta*I/N);
@@ -13,7 +13,7 @@ Concern SEIRS
         Empty -- mu --> S.).
 
 Composition Influenza
-    concern: 'SEIRS'.
+    model: 'SEIRS'.
 
 Scenario Scr1
     on: 'Influenza';

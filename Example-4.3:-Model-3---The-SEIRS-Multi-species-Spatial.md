@@ -71,7 +71,8 @@ Visualization InfluenzaViz diagram
     data: #(I_species);
     legendTitle: 'Infectious';
     legends: #('humans' 'birds');
-    xLabel: 'Time (days)'.
+    xLabel: 'Time (days)';
+    exportToPng.
 
 Visualization InfluenzaViz2 map
     for: 'InfluenzaSim';

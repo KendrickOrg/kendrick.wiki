@@ -35,5 +35,5 @@ Simulation InfluenzaSim rungeKutta
 Visualization InfluenzaViz diagram
     for: 'InfluenzaSim';
     xLabel: 'Time (days)';
-    exportToPng..
+    exportToPng.
 ```

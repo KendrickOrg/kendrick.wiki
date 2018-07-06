@@ -64,5 +64,6 @@ Visualization InfluenzaViz diagram
 	data: #(I1_species I2_species);
 	legendTitle: 'Infectious';
 	legends: #('humans strains 1' 'birds strains 1' 'humans strains 2' 'birds strains 2');
-	xLabel: 'Time (days)'.
+	xLabel: 'Time (days)';
+        exportToPng.
 ```

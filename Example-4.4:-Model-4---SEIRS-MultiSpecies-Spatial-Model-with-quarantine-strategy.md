@@ -40,7 +40,7 @@ The script of the model:
 | model SEIRConcern SEIRSConcern QuarantineConcern multiHostConcern spatialConcern simulator dB f|
 	model := KEModel new.
 	model population: (KEPopulation size: 27500).
-	SEIRConcern := KEConcern new.
+	SEIRConcern := KEModelPart  new.
 	SEIRConcern attributes: {#status->#(#S #E #I #R)}.
 	SEIRConcern addParameters: { #beta. #gamma. #mu. #sigma}.
 	SEIRConcern addParameter: #lambda value: 'beta*I/N'.
@@ -51,11 +51,11 @@ The script of the model:
 		'R:t=gamma*I - mu*R'
 	 }.		
 	
-	SEIRSConcern := KEConcern dependOn: SEIRConcern.
+	SEIRSConcern := KEModelPart dependOn: SEIRConcern.
 	SEIRSConcern addTransitionFrom: { #status->#R } to: { #status->#S } probability: 'nu'.
 	SEIRSConcern addParameter: #nu.
 	
-	QuarantineConcern := KEConcern dependOn: SEIRConcern.
+	QuarantineConcern := KEModelPart dependOn: SEIRConcern.
 	QuarantineConcern addStatus: #(Q).
 	QuarantineConcern addTransitionFrom: { #status->#I } to: { #status->#Q } probability: 'delta'.
 	QuarantineConcern addTransitionFrom: { #status->#Q } to: { #status->#R } probability: 'epsilon'.
@@ -63,10 +63,10 @@ The script of the model:
 	QuarantineConcern addParameters: { #delta. #epsilon }.
 	QuarantineConcern addParameter: #lambda value: 'beta*I/(N-Q)'.
 	
-	multiHostConcern := KEConcern new.
+	multiHostConcern := KEModelPart new.
 	multiHostConcern addAttribute: #species value: #(#human #bird).
 	
-	spatialConcern := KEConcern new.
+	spatialConcern := KEModelPart new.
 	spatialConcern addAttribute: #patch value: (1 to: 5) asArray.
 	spatialConcern addParameter: #rho.
    (1 to: 5) do: [ :i| 
@@ -165,7 +165,7 @@ The script of the model:
 	simulator executeOn: model.
 	dB := KEDiagramBuilder new.
 	f := [:name| |d tmp|
-		tmp := (simulator timeSeriesAt: name) collect: [ :e| e value ].
+		tmp := (simulator timeSeriesOutputsAt: name) collect: [ :e| e value ].
 		d := OrderedCollection new.
 		1 to: tmp first data size do: [ :k| d add: (tmp collect: [:e| e data at: k]) sum ].
 		(KETimeSeries from: d withIndex: tmp first index) compartment: (STON fromString: name)

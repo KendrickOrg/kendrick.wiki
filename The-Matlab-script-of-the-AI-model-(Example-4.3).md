@@ -2,27 +2,26 @@
 %global parameters
 global mu gamma beta N nu sigma rho np ns;
 np=5;ns=2;
-N=repmat([500 5000],np,1);
 mu=repmat([0.000365 0.00137],np,1);
-sigma=repmat([0.5 0.67],np,1);
 gamma=repmat([0.25 0.233],np,1);
+beta=repmat([0 0.21;0 0.42],[1 1 5]);
+sigma=repmat([0.5 0.67],np,1);
 nu=repmat(0.00274,np,ns);
-%topology matrix between regions
-top = [0 1 0 1 1;1 0 1 1 1;0 1 0 1 0;1 1 1 0 0;1 1 0 0 0];
-rho=cat(3,top*0.03,top*0.1);%matrix 5x5x2
-beta=repmat([0 0.21;0 0.42],[1 1 5]);%matrix 2x2x5
-%initialize cardinality of compartments
+N=repmat([500 5000],np,1);
 S=N;S(1,2)=4990;
-I=zeros(5,2);E=I;R=I;I(1,2)=10;
-
-tMax=500;
+I=zeros(np,ns);I(1,2)=10;
+E=zeros(np,ns);
+R=zeros(np,ns);
+map = [0 1 0 1 1;1 0 1 1 1;0 1 0 1 0;1 1 1 0 0;1 1 0 0 0];
+rho=cat(3,map*0.03,map*0.1);
+tMax=500;%for solving the equations
 options=[];
 S = reshape(S,[1 ns*np]);
 E = reshape(E,[1 ns*np]);
 I = reshape(I,[1 ns*np]);
 R = reshape(R,[1 ns*np]);
 [T,Y]=ode45(@rightSideAIModel,[0 tMax],[S E I R],options);
-%plot total infectious humans and birds
+%generate curves for the compartments
 res=zeros(length(T),2);
 res(:,1)=sum(Y(:,2*np*ns+1:2*np*ns+5),2);
 res(:,2)=sum(Y(:,2*np*ns+6:3*np*ns),2);
@@ -31,32 +30,29 @@ legend('Human','Bird');
 xlabel('Time');
 ylabel('Total Infectious');
 
-function res=rightSideAIModel(t, pop)
+function res=rightSideSEIRSInfluenza(t, compartments)
 global mu gamma beta N nu sigma rho np ns;
 np=5;ns=2;
-S=reshape(pop(1:np*ns),[np ns]);
-E=reshape(pop(np*ns+1:2*np*ns),[np ns]);
-I=reshape(pop(2*np*ns+1:3*np*ns),[np ns]);
-R=reshape(pop(3*np*ns+1:end),[np ns]);
-%calculate lambda
+S=reshape(compartments(1:np*ns),[np ns]);
+E=reshape(compartments(np*ns+1:2*np*ns),[np ns]);
+I=reshape(compartments(2*np*ns+1:3*np*ns),[np ns]);
+R=reshape(compartments(3*np*ns+1:end),[np ns]);
 lambda=zeros(np,ns);
 for p=1:np
-    for s=1:ns
-        lambda(p,s)=sum(beta(s,:,p).*I(p,:)./N(p,:));
+    for k=1:ns
+        lambda(p,k)=sum(beta(k,:,p).*I(p,:)./N(p,:));
     end
 end
-%calculate migrations
 deltaS = zeros(np,ns);
 deltaI = zeros(np,ns);
 deltaE = zeros(np,ns);
 deltaR = zeros(np,ns);
-for s=1:ns
-   deltaS(:,s)=rho(:,:,s)*S(:,s)-sum(rho(:,:,s))'.*S(:,s);
-   deltaE(:,s)=rho(:,:,s)*E(:,s)-sum(rho(:,:,s))'.*E(:,s);
-   deltaI(:,s)=rho(:,:,s)*I(:,s)-sum(rho(:,:,s))'.*I(:,s);
-   deltaR(:,s)=rho(:,:,s)*R(:,s)-sum(rho(:,:,s))'.*R(:,s);
+for k=1:ns
+   deltaS(:,k)=rho(:,:,k)*S(:,k)-sum(rho(:,:,k))'.*S(:,k);
+   deltaE(:,k)=rho(:,:,k)*E(:,k)-sum(rho(:,:,k))'.*E(:,k);
+   deltaI(:,k)=rho(:,:,k)*I(:,k)-sum(rho(:,:,k))'.*I(:,k);
+   deltaR(:,k)=rho(:,:,k)*R(:,k)-sum(rho(:,:,k))'.*R(:,k);
 end
-%equations
 dSdt = mu.*N + nu.*R - lambda.*S - mu.*S + deltaS;
 dEdt = lambda.*S - sigma.*E - mu.*E + deltaE;
 dIdt = sigma.*E - gamma.*I - mu.*I + deltaI;

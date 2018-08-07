@@ -8,7 +8,7 @@ beta=repmat([0 0.21;0 0.42],[1 1 np]);
 sigma=repmat([0.5 0.67],np,1);
 nu=repmat(0.00274,np,ns);
 N=repmat([500 5000],np,1);
-I=zeros(np,ns);I(1,2)=10;
+I=zeros(np,ns);I(1,2)=10;%The initial number of infected is 10
 S=N-I;
 E=zeros(np,ns);
 R=zeros(np,ns);

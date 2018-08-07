@@ -39,8 +39,8 @@ I=reshape(compartments(2*np*ns+1:3*np*ns),[np ns]);
 R=reshape(compartments(3*np*ns+1:end),[np ns]);
 lambda=zeros(np,ns);
 for p=1:np
-    for s=1:ns
-        lambda(p,s)=sum(beta(s,:,p).*I(p,:)./N(p,:));
+    for k=1:ns
+        lambda(p,k)=sum(beta(k,:,p).*I(p,:)./N(p,:));
     end
 end
 deltaS = zeros(np,ns);

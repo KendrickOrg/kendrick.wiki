@@ -1,3 +1,4 @@
+```smalltalk
 KendrickModel SIRDemography
 	attribute: #(status -> S I R);
 	parameters: #(beta lambda gamma b mu);
@@ -42,3 +43,4 @@ Visualization M2Vis diagram
 	for: 'M2Sim';
 	xLabel: 'Time (days)';
 	exportToPng.
+```

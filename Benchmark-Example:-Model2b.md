@@ -1,3 +1,4 @@
+```smalltalk
 |model sirConcern ageConcern simulator db| 
 model := KEModel new.
 
@@ -69,3 +70,4 @@ simulator executeOn: model.
 db := KEDiagramBuilder new.
 db data: simulator timeSeriesOutputs.
 db open.
+```

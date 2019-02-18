@@ -1,3 +1,4 @@
+```smalltalk
 KendrickModel SIR
 	attribute: #(status -> S I R);
 	parameters: #(beta lambda gamma);
@@ -29,3 +30,4 @@ Visualization MeaslesDiagramViz diagram
 	for: 'M1Sim';
 	xLabel: 'Time (days)';
 	exportToPng.
+```

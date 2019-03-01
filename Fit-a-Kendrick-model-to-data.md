@@ -3,7 +3,7 @@ We give here an example on how to use an external script language like Octave (o
 Data are taken from “Influenza in a Boarding School,” British Medical Journal, 4 March 1978: https://rdrr.io/cran/outbreaks/man/influenza_england_1978_school.html
 we transform them in order to have 2 columns with days, number of infected
 
-We use SIR model described page 126 of the Marcheva book:
+We use SIR model described page 126 of the Martcheva book:
 
 S'(t) = - beta S(t) I(t)
 I'(t) = beta S(t) I(t) - alpha I(t)
@@ -17,7 +17,7 @@ alpha and beta parameters are pre-estimated as following:
 alpha = 0.3
 beta = 0.0025
 
-KENDRICK model:
+# KENDRICK model
 
 ```Smalltalk
 KendrickModel influenza_england_1978_school

@@ -161,7 +161,7 @@ system(["./kendrick " kendrick_model_filename]);
 end
 ```
 
-``octave
+```octave
 % Compute the function to minimize (error between model and data)
 function error = model_error(v)
 

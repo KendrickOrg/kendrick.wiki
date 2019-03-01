@@ -56,7 +56,7 @@ Simulation influenza_england_1978_school_sim rungeKutta
 The script is composed of a main script and two function.
 The main script run KENDRICK, fit the model to the data, print and plot the result.
 
-``octave
+```octave
 % Octave script to fit a KENDRICK model to data
 % Data are provided in the Marcheva book
 % Script adapted from Marcheva book, page 126

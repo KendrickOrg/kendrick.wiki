@@ -17,7 +17,7 @@ alpha and beta parameters are pre-estimated as following:
 alpha = 0.3
 beta = 0.0025
 
-# KENDRICK model
+## KENDRICK model
 
 ```Smalltalk
 KendrickModel influenza_england_1978_school

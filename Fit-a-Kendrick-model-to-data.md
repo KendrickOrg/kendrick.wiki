@@ -1,4 +1,4 @@
-We give here an example on how to use an external script language like Octave (or Matlab) to fit a KENDRICK model to some data. In order to do that, we adapt the Matlab script provided by Martcheva, Maia in the book: [An Introduction to Mathematical Epidemiology](https://www.springer.com/us/book/9781489976116)
+We give here an example on how to use an external script language like [Octave](https://www.gnu.org/software/octave/) (or Matlab) to fit a KENDRICK model to some data. In order to do that, we adapt the Matlab script provided by Martcheva, Maia in the book: [An Introduction to Mathematical Epidemiology](https://www.springer.com/us/book/9781489976116)
 
 Data are taken from “Influenza in a Boarding School,” British Medical Journal, 4 March 1978: https://rdrr.io/cran/outbreaks/man/influenza_england_1978_school.html
 we transform them in order to have 2 columns with days, number of infected
@@ -188,6 +188,23 @@ q = influenza_england_1978_school_sim(:,1);
 error = sum((q - qdata).^2);
 end
 ```
+
+```octave
+% Function to solve directly the ODE in order to compare with KENDRICK result
+function dy = model_1(t,y,v)
+
+%Assign the paramets of the ODE
+alpha = v(1);
+beta = v(2);
+
+dy = zeros(2,1); % assigns zeros to dy
+
+dy(1)= -beta*y(1)*y(2); % RHS of first equation
+dy(2)= beta*y(1)*y(2)-alpha*y(2); %RHS of second equation
+
+end
+```
+
 
 In order to fit the KENDRICK model to the data, the following command should be run in the main directory of kendrick : 
 ```shell

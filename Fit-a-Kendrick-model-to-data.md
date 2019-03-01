@@ -53,7 +53,7 @@ Simulation influenza_england_1978_school_sim rungeKutta
 
 ## Octave script
 
-The script is composed of a main script and two function.
+The script is composed of a main script and three functions.
 The main script run KENDRICK, fit the model to the data, print and plot the result.
 
 ```octave
@@ -189,6 +189,11 @@ error = sum((q - qdata).^2);
 end
 ```
 
-Found values of alpha and beta parameters are : 
+In order to fit the KENDRICK model to the data, the following command should be run in the main directory of kendrick : 
+```shell
+octave main.m
+```
+
+Final values of alpha and beta parameters found are : 
 alpha = 4.650167844591154e-01
 beta = 2.384159011374087e-03

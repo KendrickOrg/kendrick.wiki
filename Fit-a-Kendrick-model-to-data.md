@@ -58,7 +58,7 @@ The main script run KENDRICK, fit the model to the data, print and plot the resu
 
 ```octave
 % Octave script to fit a KENDRICK model to data
-% Data are provided in the Marcheva book
+% Data are taken from “Influenza in a Boarding School,” British Medical Journal, 4 March 1978
 % Script adapted from Marcheva book, page 126
 
 clear all
@@ -68,24 +68,25 @@ close all
 addpath ("./Sources/Scripts/");
 addpath ("./Sources/Scripts/Output/");
 
-load BSfludat.txt % loading initial data
+% loading initial data
+load BSfludat.txt
 
-format long % specifying higher precision 12
+% specifying higher precision 12
+format long 
 
-tdata = BSfludat(:,1); % define array with t-coordinates of the data
-
-qdata = BSfludat(:,2); % define array with y-coordinates of the data
-
-tforward = 3:0.01:14; % mesh for the solution of the differential equation
-
-tmeasure = [1:100:1101]'; % select the points in the solution
+% define arrays with t-coordinates and y coordinates of the data
+tdata = BSfludat(:,1);
+qdata = BSfludat(:,2);
 
 % Initial values of parameters alpha&beta to be fitted
 alpha=0.3;
 beta = 0.0025;
 k = [alpha beta];
 
+% Draw the data with initial ODE
 [T Y] = ode45(@(t,y)(model_1(t,y,k)),tforward,[738.0 25.0]);
+tforward = 3:0.01:14; % mesh for the solution of the differential equation
+tmeasure = [1:100:1101]'; % select the points in the solution
 yint = Y(tmeasure(:),2);
 figure(1)
 subplot(1,2,1);
@@ -103,10 +104,8 @@ axis([3 14 0 350]);
 %print final values of alpha and beta
 disp(k);
 
+%Draw the data with the final ODE
 [T Y] = ode45(@(t,y)(model_1(t,y,k)),tforward,[738.0 25.0]);
-
-% solving the ODE with the final values of the parameters
-
 yint = Y(tmeasure(:),2);
 subplot(1,2,2);
 plot(tdata,qdata,'r.');
@@ -117,6 +116,7 @@ ylabel('Number of cases');
 axis([3 14 0 350]);
 
 pause(60);
+
 ```
 
 ```octave

@@ -216,4 +216,5 @@ alpha = 4.650167844591154e-01
 beta = 2.384159011374087e-03
 
 The results below show two graphs: the left-handside one with the initial values of parameters and the right-handside one with the best matched values of parameters after finishing model fitting:
-![Model Fitting with Kendrick and Octave](https://photos.app.goo.gl/bBjdRnMjfrz3ArFf9)
+
+![Model Fitting with Kendrick and Octave](https://photos.google.com/u/1/photo/AF1QipP34X2Imsn_-2-K9m1j84pxPwGhN1rUJXPiGskL)

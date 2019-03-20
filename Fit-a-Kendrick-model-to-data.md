@@ -217,4 +217,4 @@ beta = 2.384159011374087e-03
 
 The results below show two graphs: the left-handside one with the initial values of parameters and the right-handside one with the best matched values of parameters after finishing model fitting:
 
-![Model Fitting with Kendrick and Octave](https://lh3.googleusercontent.com/-cnctDYaEHNv9dLlO6Llz3Aco3gVdTaDOWfXwIBk-pYp6WTZ-U9rfs8RLP6j--_FPjjAIzqoe5oMjGDJ1EXJ1BqGMJIlCN2xToGMFAfl8BsjXvnBw6B8kbbt24Mv0T-rly8klzZaHG-0l9ly3Nb6hkjJRNYlQbf3hjJP1dobmvNGZAE796oEPw54kqNRPh0CE-TdFcy-2BhFT44NR9_2jupA02NGDFe9kfB3nwYRfRuipRRHpRoD7COZJRquaZALTNnk_fdl-r0jK9CFwdaaX47JMzPjJr0yFezaxeiubLeW4g4Ilu0FF_E5YbikmU-0GSF_ByBxfY165xLMSCxc1LqukREFabRcpGYhsR6csLJA9LowstJwmIjBRrnvAboPEiYUZL6Uhvge9qALPzwI622FGfMCbxtHxOwsE9Ds9jSdKRfGE5yvlEW5gZ4DiH6sOq7d8cUf8d9jIp3r7VdDKFy4QGUdDg2S6pbF5JWK6yE22-SwjekYDE_YmtdvgjNlJ-emlwS9w6KfN5fSePIZJ71qS36ZernGj5omYtYh0vTvQPtnpr8KriBOInhYTLBiC8M-SPC7wTcXdvLVr32gkxGVovNyybFn3lM1Bz5cmMyT_iTKKCOEScd8ZXIKWpsH9UfG7hPK3BNYAwRN1q-WsEznmAox18w=w510-h392-no)
+![Screen Shot 2019-03-19 at 3 58 54 PM](https://user-images.githubusercontent.com/327334/54671103-7ad91200-4af5-11e9-8fba-55fb19df864a.png)

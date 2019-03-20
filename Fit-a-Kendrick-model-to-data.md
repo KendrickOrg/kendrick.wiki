@@ -215,6 +215,6 @@ Final values of alpha and beta parameters found are :
 alpha = 4.650167844591154e-01
 beta = 2.384159011374087e-03
 
-The results below show two graphs: the left-handside one with the initial values of parameters and the right-handside one with the best matched values of parameters after finishing model fitting:
+The script generate the following graphs: on the left, we plot the model with the initial values of parameters and the right, you have the model plot with the final values of the parameters.
 
 ![Screen Shot 2019-03-19 at 3 58 54 PM](https://user-images.githubusercontent.com/327334/54671103-7ad91200-4af5-11e9-8fba-55fb19df864a.png)

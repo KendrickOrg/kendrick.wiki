@@ -1,1 +1,2 @@
 - [Benchmark Model 1](Benchmark-model-1)
+- [Benchmark Model 2](Benchmark-Model-2)

@@ -72,4 +72,4 @@ db data: simulator timeSeriesOutputs.
 db open.
 ```
 
-![Dynamics obtained from applying Gillespie Simulation on the model](https://ibb.co/9WwsPXj)
+![Dynamics obtained from applying Gillespie Simulation on the model](https://i.ibb.co/GRscmwj/M2Vis.png)

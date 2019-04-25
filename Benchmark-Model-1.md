@@ -31,3 +31,6 @@ Visualization MeaslesDiagramViz diagram
 	xLabel: 'Time (days)';
 	exportToPng.
 ```
+
+<img width="805" alt="Screenshot 2019-04-25 at 11 41 41" src="https://user-images.githubusercontent.com/327334/56734134-f6178e80-6759-11e9-8a96-524bf720f949.png">
+<img width="807" alt="Screenshot 2019-04-25 at 11 19 22" src="https://user-images.githubusercontent.com/327334/56734141-f9ab1580-6759-11e9-8b8c-0ec6688f3f42.png">

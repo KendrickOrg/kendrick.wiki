@@ -1,0 +1,4 @@
+The Model M3 will be transformed to IBM model (M3b).
+Assuming that shedding now depends on individuals and on the time elapsed since infection, each I individual now has a transmission rate i function of the time spent in I state. The transmission rate at group scale is assumed to be the sum of individual transmission rates of group members
+
+With Kendrick, switching from a deterministic model to a stochastic model is done just by changing the simulation entity. Kendrick supports: deterministic simulation, stochastic simulation with: Gillespie implementation, Tau-Leap Implementation (a modification of Gillespie to speed up) and IBM implementation (see page 

@@ -90,4 +90,4 @@ db := KEDiagramBuilder new.
 db data: simulator timeSeriesOutputs.
 db open.
 ``` 
-!Dynamics given by IBM simulation[https://i.ibb.co/YbvwRd0/Screen-Shot-2019-04-25-at-4-39-39-PM.png]
+![Dynamics obtained from applying IBM Simulation on the model](https://i.ibb.co/YbvwRd0/Screen-Shot-2019-04-25-at-4-39-39-PM.png)

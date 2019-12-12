@@ -1,3 +1,4 @@
+```
 <KENDRICK-SCRIPT> ::= <KENDRICK-ENTITIES>+
 
 <KENDRICK-ENTITIES> ::= <MODEL-DECLARATION>
@@ -127,3 +128,4 @@
 	| ("xlabel:" | "ylabel:" | "legendTitle:") <STRING>
 	| "data:" <SHORT-EQ-WITH-OP>
 	| "legends:" <ARRAY>
+```

@@ -38,4 +38,4 @@ Visualization MeaslesDiagramViz diagram
         exportToPng.
 ```
 * "Syntax of Kendrick":https://github.com/UMMISCO/Kendrick/wiki/Syntax-of-Kendrick
-* Some details of the implementation are available here: 
+* Some details of the implementation are available here: https://github.com/UMMISCO/kendrick/wiki/Implementation-details

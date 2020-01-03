@@ -1,3 +1,4 @@
+```BNF
 <Kendrick-Script> ::= <Kendrick-Entity>"." {<Kendrick-Entity>"."}
 <Kendrick-Entity> ::= <KModel-Declaration> | <Composition-Declaration> | <Scenario-Declaration> | <Simulation-Declaration> | <Visualization-Declaration>
 
@@ -55,3 +56,4 @@
 <visualization-body> ::= <for-clause> [";"{<visualization-expression>";"}<visualization-expression>]"."
 <for-clause> ::= "for: " <string>
 <visualization-expression> ::= "legends: " <array> | "xLabel: " <string> | "yLabel: " <string> | "legendTitle: " <string> | "data: " <short-expression>
+```

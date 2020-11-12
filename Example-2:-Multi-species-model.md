@@ -28,7 +28,6 @@ Composition Mosquito
 	
 Scenario MosquitoPopulation
 	on: 'Mosquito';
-	populationSize: 13000;
 	S_species: #(9999 1000 2000);
 	I_species: #(1 0 0).
 

@@ -1,3 +1,6 @@
+
+This document need to be corrected
+
 ```BNF
 <Kendrick-Script> ::= <Kendrick-Entity>"." {<Kendrick-Entity>"."}
 

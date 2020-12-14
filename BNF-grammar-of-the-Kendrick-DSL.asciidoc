@@ -15,9 +15,6 @@ This document need to be corrected
 
 <number> ::= <digit>{<digit>}[.{<digit>}]
 
-<string> ::= "'"<letter>|<digit>{<letter>|<digit>}"'"
-
-
 <equation> ::= <equation-signature> "=" <equation-expression>
 
 <equation-signature> ::= <identifier> ":" <identifier>
@@ -58,7 +55,7 @@ This document need to be corrected
 
 <transition> ::= <identifier> "--" <identifier> "-->" <identifier>
 
-<assignment-clause> ::= <identifier>|<composite_identifier> ":" <value>
+<assignment-clause> ::= <identifier>|<composite_identifier> ":" <value> ";"
 
 <Composition-Declaration> ::= "Composition" <identifier> <composition-body>
 
@@ -66,11 +63,13 @@ This document need to be corrected
 
 <composition-expression> ::= <model-clause> | <Parameters-Declaration> | <assignment-clause> 
 
+<model-clause> ::= "model: '" <identifier> "'"
+
 <Scenario-Declaration> ::= "Scenario" <identifier> <scenario-body>
 
 <scenario-body> ::= <on-clause> <population-clause> [{<scenario-expression>";"}<scenario-expression>]"."
 
-<on-clause> ::= "on: " <string> ";" 
+<on-clause> ::= "on: '" <identifier> "';" 
 
 <population-clause> ::= "populationSize: " <number>
 
@@ -82,7 +81,7 @@ This document need to be corrected
 
 <simulation-body> ::= {<simulation-scenario>}<simulation-scenario> <simulation-time>
 
-<simulation-scenario> ::= "scenario: " <string>";"
+<simulation-scenario> ::= "scenario: '" <identifier>"';"
 
 <simulation-time> ::= "from: " <number>; "to: " <number>; "step: " <number>"."
 
@@ -92,7 +91,7 @@ This document need to be corrected
 
 <visualization-body> ::= <for-clause> [";"{<visualization-expression>";"}<visualization-expression>]"."
 
-<for-clause> ::= "for: " <string>
+<for-clause> ::= "for: '" <identifier> "'"
 
 <visualization-expression> ::= "legends: " <array> | "xLabel: " <string> | "yLabel: " <string> | "legendTitle: " <string> | "data: " <short-expression>
 

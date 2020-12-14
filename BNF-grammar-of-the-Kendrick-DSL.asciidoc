@@ -24,7 +24,7 @@ This document need to be corrected
 
 <equation-expression> ::= <term> [+|-] {<equation-expression>}
 
-<term> ::= [(]<number> | <identifier> | <composite_identifier> |<product>
+<term> ::= [-]<number> | <identifier> | <composite_identifier> |<product>
 
 <product> ::=  * | / <term>
 

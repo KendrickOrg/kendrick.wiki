@@ -37,7 +37,7 @@ This document need to be corrected
 
 <KModel-Declaration> ::= "KendrickModel" <identifier> <model-body>
 
-<model-body> ::= {<model-expression>";"}<model-expression>"."
+<model-body> ::= <Attribute-Declaration>";"{<model-expression>";"}<model-expression>"."
 
 <model-expression> ::= <Attribute-Declaration> | <Parameters-Declaration> | <assignment-clause> | <Equations-Declaration> | <Transitions-Declaration>
 

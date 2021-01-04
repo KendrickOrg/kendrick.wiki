@@ -19,51 +19,45 @@ KendrickModel SEIRS
         Empty -- mu --> S.).
 
 KendrickModel MultiSpecies
-    attribute: #(species -> human bird).
+    attribute: #(species -> humans birds).
 
-Map IndoChina
-    for: #(country -> Thailand Laos Vietnam Cambodia MyanmarBurma);
-    borders: #(
-         #(0 1 0 1 1)
-         #(1 0 1 1 1)
-         #(0 1 0 1 0)
-         #(1 1 1 0 0)
-         #(1 1 0 0 0)
-    ).
-
-KendrickModel Spatial
-    maps: 'IndoChina';
-    withTransitionRate: #(rho).
+KendrickModel MetaPopulation
+    attribute: #(zone -> 1 2 3 4 5)
+    parameters: #(rho);
+    connectionMatrix: #(
+      #(0 1 0 0 0)
+      #(0 0 1 0 0)
+      #(0 0 0 1 0)
+      #(0 0 0 0 1)
+      #(1 0 0 0 0)
+    );
+    transitionRate: #(rho).
 
 Composition Influenza
     model: 'SEIRS';
     model: 'MultiSpecies';
-    model: 'Spatial'.
+    model: 'MetaPopulation'.
 
 Scenario Scr1
     on: 'Influenza';
     populationSize: 27500;
     mu_species: #(0.000365 0.00137);
-    beta_species: #(
-        #(0 0.21) 
-        #(0 0.42));
+    beta_species_species: #(#(0 0.21) #(0 0.42));
     gamma_species: #(0.25 0.233);
     sigma_species: #(0.5 0.67);
     nu: 0.00274;
     rho_species: #(0.03 0.1);
-    lambda: #(beta*I_patch/N sum);
-    N: #(patch_species);
-    S_species_patch: #(
-        #(500 500 500 500 500) 
-        #(4990 5000 5000 5000 5000));
-    I_species_patch: #(
-        #(0 0 0 0 0) 
-        #(10 0 0 0 0)).
+    lambda: #(beta*I_zone/N sum);
+    N: #(species_zone);
+    S_humans: 2500;
+    S_birds: 25000;
+    S_birds_1: 4990;
+    I_birds_1: 10.
 
 Simulation InfluenzaSim rungeKutta
     scenario: 'Scr1';
     from: 0;
-    to: 500;
+    to: 550;
     step: 1.
 
 Visualization InfluenzaViz diagram
@@ -71,12 +65,8 @@ Visualization InfluenzaViz diagram
     data: #(I_species);
     legendTitle: 'Infectious';
     legends: #('humans' 'birds');
-    xLabel: 'Time (days)';
-    exportToPng.
+    xLabel: 'Time (days)'.
 
-Visualization InfluenzaViz2 map
-    for: 'InfluenzaSim';
-    data: #(country I_bird_country peakOfEpidemic).
 ```
 
 ![](https://lh6.googleusercontent.com/-nDfkCGxfTCU/VpjUnF9lKcI/AAAAAAAACOM/U4SoaQTkBvk/w622-h501-no/Screen%2BShot%2B2016-01-07%2Bat%2B7.35.35%2BPM.png)

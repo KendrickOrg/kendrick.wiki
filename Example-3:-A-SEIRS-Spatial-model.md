@@ -10,7 +10,7 @@ The system of ODEs represents the SEIRS model is following:
 ![](https://lh5.googleusercontent.com/-pB5s0RUrgcw/VpjPmfr_iuI/AAAAAAAACLw/7isHfSkfiGE/w294-h176-no/Screen%2BShot%2B2016-01-15%2Bat%2B5.52.26%2BPM.png)
 
 This model can be specified through two concerns: spatial concern and SEIRS concern. It is written using the Kendrick DSL. 
-```smalltalk
+```Smalltalk
 KendrickModel SIR
 	attribute: #(status -> S I R);
 	parameters: #(beta lambda gamma mu);

@@ -101,30 +101,29 @@ seirsConcern addParameters: { #beta. #gamma. #mu. #sigma. #v }.
 seirsConcern addParameter: #lambda value: [ :aModel | 
             (aModel atParameter: #beta) * 
             (aModel atCompartment: {#status->#I}) / (aModel atParameter: #N) ].
-    seirsConcern
-        addTransitionFrom: '{#status: #S}'
+seirsConcern addTransitionFrom: '{#status: #S}'
         to: '{#status: #E}'
         probability: [ :aModel | 
             (aModel atParameter: #lambda) ].
-    seirsConcern 
+seirsConcern 
         addTransitionFrom: '{#status: #E}' 
         to: '{#status: #I}' 
         probability: [ :aModel | aModel atParameter: #sigma ].
-    seirsConcern 
+seirsConcern 
         addTransitionFrom: '{#status: #I}' 
         to: '{#status: #R}' 
         probability: [ :aModel | aModel atParameter: #gamma ].
-    seirsConcern 
+seirsConcern 
         addTransitionFrom: '{#status: #R}' 
         to: '{#status: #S}' 
         probability: [ :aModel | aModel atParameter: #v ].
-    #(S E I R) do: [ :each| 
+#(S E I R) do: [ :each| 
         seirsConcern 
             addTransitionFrom: {#status->each}
             to: #empty 
             probability: [ :aModel | aModel atParameter: #mu ].
         ].
-    seirsConcern 
+seirsConcern 
         addTransitionFrom: #empty 
         to: '{#status: #S}' 
         probability: [ :aModel | aModel atParameter: #mu ].
@@ -138,41 +137,40 @@ model atParameter: #beta assignValue: [ :aModel| |c val|
         c = 1 ifTrue: [ val := 0.75 ] ifFalse: [ val := 0.5 ].
         val 
     ].
-    model atParameter: #v assignValue: 0.00274.
-    model atParameter: #mu assignValue: 0.0000365.
-    model atParameter: #sigma assignValue: 0.5.
-    model atParameter: #gamma assignValue: 0.25.
-
-    model atParameter: #rho assignValue: 0.03. 
-    model atParameter: #lambda assignValue: [ :aModel| |c|
+model atParameter: #v assignValue: 0.00274.
+model atParameter: #mu assignValue: 0.0000365.
+model atParameter: #sigma assignValue: 0.5.
+model atParameter: #gamma assignValue: 0.25.
+model atParameter: #rho assignValue: 0.03. 
+model atParameter: #lambda assignValue: [ :aModel| |c|
         c := aModel currentCompartment at: #patch.
         (aModel atParameter: #beta) * (aModel atCompartment: {#status->#I. #patch->c}) / (aModel atParameter: #N)
     ].
 
- model atCompartment: { #status->#S. #patch->1 } put: 900 atOthersPut: 0.
-    model atCompartment: { #status->#I. #patch->1 } put: 100.
-    model atCompartment: { #status->#S. #patch->2 } put: 1000.
-    model atCompartment: { #status->#S. #patch->3 } put: 1000.
-    model atCompartment: { #status->#S. #patch->4 } put: 1000.
-    model atCompartment: { #status->#S. #patch->5 } put: 1000.
-    model atParameter: #N assignValue: [ :aModel| |c| 
+model atCompartment: { #status->#S. #patch->1 } put: 900 atOthersPut: 0.
+model atCompartment: { #status->#I. #patch->1 } put: 100.
+model atCompartment: { #status->#S. #patch->2 } put: 1000.
+model atCompartment: { #status->#S. #patch->3 } put: 1000.
+model atCompartment: { #status->#S. #patch->4 } put: 1000.
+model atCompartment: { #status->#S. #patch->5 } put: 1000.
+model atParameter: #N assignValue: [ :aModel| |c| 
         c := aModel currentCompartment at: #patch.
         aModel sizeOfPopulation: {c}
         ].
-   simulator := KESimulator new: #RungeKutta from: 0 to: 500 step: 1.
-    simulator executeOn: model.
-    db := KEDiagramBuilder new.
-    db data: [|tmp| tmp := OrderedCollection new.
-    tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->1)}).
-    tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->2)}).
-    tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->3)}).
-    tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->4)}).
-    tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->5)}).
-    tmp] value.
-    db legends: { 'patch 1'. 'patch 2'. 'patch 3'. 'patch 4'. 'patch 5'}.
-    db legendTitle: 'Infectious'.
-    db xLabel: 'Time (days)'.
-    db open
+simulator := KESimulator new: #RungeKutta from: 0 to: 500 step: 1.
+simulator executeOn: model.
+db := KEDiagramBuilder new.
+db data: [|tmp| tmp := OrderedCollection new.
+  tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->1)}).
+  tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->2)}).
+  tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->3)}).
+  tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->4)}).
+  tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->5)}).
+  tmp] value.
+db legends: { 'patch 1'. 'patch 2'. 'patch 3'. 'patch 4'. 'patch 5'}.
+db legendTitle: 'Infectious'.
+db xLabel: 'Time (days)'.
+db open
 ```
 
 ![](images/example3.png)

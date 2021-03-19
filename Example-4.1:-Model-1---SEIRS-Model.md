@@ -17,7 +17,6 @@ Composition Influenza
 
 Scenario Scr1
     on: 'Influenza';
-    populationSize: 5000;
     mu: 0.00137;
     beta: 0.42;
     gamma: 0.233;

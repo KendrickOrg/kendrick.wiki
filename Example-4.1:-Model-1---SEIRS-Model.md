@@ -3,7 +3,7 @@ The SEIRS model is specified in Kendrick as below:
 KendrickModel SEIRS
     attribute: #(status -> S E I R);
     parameters: #(beta lambda gamma mu sigma nu);
-    lambda: #(beta*I/N);
+    lambda: #(beta*I);
     transitions: #(
         S -- lambda --> E.
         E -- sigma --> I.

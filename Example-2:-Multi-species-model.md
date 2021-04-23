@@ -11,6 +11,7 @@ In this script, we define directly the transitions of the model. There are 6 tra
 KendrickModel SIR
 	attribute: #(status -> S I R);
 	parameters: #(beta lambda gamma mu);
+        lambda: #(beta*I);
 	transitions: #(
 		S -- lambda --> I.
 		I -- gamma --> R.
@@ -19,7 +20,6 @@ KendrickModel SIR
 	).	
 
 KendrickModel Species
-	parameters: #(rho);
 	attribute: #(species -> mosquito reservoir1 reservoir2).
 		
 Composition Mosquito
@@ -34,15 +34,12 @@ Scenario MosquitoPopulation
 Scenario MosquitoParameters
 	on: 'Mosquito';
 	gamma: 52;
-	beta: 1;
 	mu_species: #(12.17 0.05 0.05);
-	rho_species: #(
+	beta_species: #(
 		#(0 0.02 0.02) 
 		#(0.02 0 0) 
 		#(0.02 0 0)
-	);	
-	N: #(species);	
-	lambda: #(beta*rho*I sum).
+	).
 
 	
 Simulation MosquitoGillepsie gillespie

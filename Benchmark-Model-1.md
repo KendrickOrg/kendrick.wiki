@@ -29,7 +29,9 @@
         step: 1.
     simulator executeOn: model.
     chart := KEChart new 
-        addDataFrame: (simulator timeSeriesOutputsAt: {(#status -> #S)});         addDataFrame: (simulator timeSeriesOutputsAt: {(#status -> #I)});         addDataFrame: (simulator timeSeriesOutputsAt: {(#status -> #R)}).
+        addDataFrame: (simulator timeSeriesOutputsAt: {(#status -> #S)});
+        addDataFrame: (simulator timeSeriesOutputsAt: {(#status -> #I)});
+        addDataFrame: (simulator timeSeriesOutputsAt: {(#status -> #R)}).
     chart xLabel: 'Time (year)'.
     chart plot
 ```

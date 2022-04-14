@@ -66,6 +66,5 @@ Visualization MeaslesDiagramViz diagram
 	xLabel: 'Time (days)';
         open.
 ```
+![Screenshot 2022-04-14 at 16 29 09](https://user-images.githubusercontent.com/327334/163345849-d7b332b8-e430-4eda-ad83-f050d0e2e4c5.png)
 
-<img width="805" alt="Screenshot 2019-04-25 at 11 41 41" src="https://user-images.githubusercontent.com/327334/56734134-f6178e80-6759-11e9-8a96-524bf720f949.png">
-<img width="807" alt="Screenshot 2019-04-25 at 11 19 22" src="https://user-images.githubusercontent.com/327334/56734141-f9ab1580-6759-11e9-8b8c-0ec6688f3f42.png">

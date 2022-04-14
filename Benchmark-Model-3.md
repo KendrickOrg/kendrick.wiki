@@ -1,5 +1,5 @@
 ```smalltalk
-KendrickModel SIRDemography
+KModel SIRDemography
 	attribute: #(status -> S I R);
 	parameters: #(beta lambda gamma b mu);
 	transitions: #(
@@ -10,7 +10,7 @@ KendrickModel SIRDemography
 	);
 	lambda: #(beta*I/N).
 	
-KendrickModel AgeStructure
+KModel AgeStructure
 	attribute: #(age -> J A);
 	parameters: #(m);
 	transitions: #(
@@ -23,7 +23,6 @@ Composition Model2
 	
 Scenario M2Parameters
 	 on: 'Model2';
-	 populationSize: 100;
     beta_age: #(
 		#(0.1 0.01) 
 		#(0.01 0.1)); 
@@ -44,5 +43,5 @@ Simulation M2Sim gillespie
 Visualization M2Vis diagram 
 	for: 'M2Sim';
 	xLabel: 'Time (days)';
-	exportToPng.
+	open.
 ```

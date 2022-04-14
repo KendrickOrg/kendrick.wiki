@@ -1,5 +1,5 @@
-```smalltalk
-KendrickModel SIR
+```Smalltalk
+KModel SIR
 	attribute: #(status -> S I R);
 	parameters: #(beta lambda gamma);
 	transitions: #(
@@ -13,7 +13,6 @@ Composition Model1
 	
 Scenario M1Parameters
 	 on: 'Model1';
-	 populationSize: 100;
     beta: 0.1; 
     gamma: 1/30; 
 	 S: 90;
@@ -29,7 +28,7 @@ Simulation M1Sim gillespie
 Visualization MeaslesDiagramViz diagram 
 	for: 'M1Sim';
 	xLabel: 'Time (days)';
-	exportToPng.
+        open.
 ```
 
 <img width="805" alt="Screenshot 2019-04-25 at 11 41 41" src="https://user-images.githubusercontent.com/327334/56734134-f6178e80-6759-11e9-8a96-524bf720f949.png">

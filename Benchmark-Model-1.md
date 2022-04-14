@@ -1,4 +1,40 @@
 ```Smalltalk
+   model := KEModel new.
+    model attributes: 
+        {#status->#(#S #I #R)}.
+    
+    model
+        addTransitionFrom: {#status -> #S}
+        to: {#status -> #I}
+        probability: [ :m | 
+            (m atParameter: #beta) * 
+            (m atCompartment: {#status->#I}) / 
+            (m atParameter: #N) ].
+    model addTransitionFrom:  {#status -> #I}
+            to: {#status -> #R} 
+            probability: [ :m | m atParameter: #gamma ].
+            
+    model atCompartment: { #status->#S } put: 90.
+    model atCompartment: { #status->#I } put: 10.
+    model atCompartment: { #status->#R } put: 0.
+    
+    model atParameter: #beta assignValue: 0.1.
+    model atParameter: #gamma assignValue: 1/30.
+    model atParameter: #N assignValue: 100.
+    
+    simulator := KESimulator
+        new: #Gillespie
+        from: 0.0
+        to: 365
+        step: 1.
+    simulator executeOn: model.
+    chart := KEChart new 
+        addDataFrame: (simulator timeSeriesOutputsAt: {(#status -> #S)});         addDataFrame: (simulator timeSeriesOutputsAt: {(#status -> #I)});         addDataFrame: (simulator timeSeriesOutputsAt: {(#status -> #R)}).
+    chart xLabel: 'Time (year)'.
+    chart plot
+```
+
+```Smalltalk
 KModel SIR
 	attribute: #(status -> S I R);
 	parameters: #(beta lambda gamma);

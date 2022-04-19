@@ -18,9 +18,7 @@
 						probability: [ :aModel | aModel atParameter: #rho ]].
 	patchConcern addTransitionFrom: {(#patch -> 3)} to: {(#patch -> 1)} probability: [ :aModel | aModel atParameter: #rho ].
 	
-	model := KEModel new.
-	model integrate: patchConcern.
-	model integrate: sirConcern.
+	model :=  patchConcern + sirConcern.
 	
 	model atParameter: #beta assignValue: 0.1.
    model atParameter: #gamma assignValue: 1/30.

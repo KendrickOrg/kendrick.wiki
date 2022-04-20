@@ -5,7 +5,7 @@ The most appropriate model representing measles epidemics is the SEIR with demog
 
 ## Kendrick script to specify this model
 ```smalltalk
-KendrickModel SIR
+KModel SIR
 	attribute: #(status -> S I R);
 	parameters: #(beta lambda gamma mu);
 	transitions: #(
@@ -15,7 +15,7 @@ KendrickModel SIR
 		Empty -- mu --> S.
 	).	
     
-KendrickModel SEIR
+KModel SEIR
 	extends: 'SIR';
 	parameters: #(sigma);
 	delay: #(sigma , S -- lambda --> I  , E).
@@ -34,7 +34,6 @@ Scenario MeaslesParameters
     
 Scenario MeaslesPopulation
     on: 'Measles';
-    populationSize: 100000;
     S: 99999;
     I: 1;
     others: 0.
@@ -48,7 +47,7 @@ Simulation MeaslesRKSim rungeKutta
 Visualization MeaslesDiagramViz diagram 
 	for: 'MeaslesRKSim';
 	xLabel: 'Time (days)';
-	exportToPng.
+	open.
 ```
 
-![Dynamics obtained from applying RK4 Solver on the measles model](images/example1.png)
+![Dynamics obtained from applying RK4 Solver on the measles model](https://github.com/YvanGuifo/PhdThesisYvanGuifo_2019-2022/blob/master/notes-lectures/Wiki%20Kendrick/Measles.png)

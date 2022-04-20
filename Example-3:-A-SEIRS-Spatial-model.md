@@ -11,7 +11,7 @@ The system of ODEs represents the SEIRS model is following:
 
 This model can be specified through two concerns: spatial concern and SEIRS concern. It is written using the Kendrick DSL:
 ```Smalltalk
-KendrickModel SIR
+KModel SIR
 	attribute: #(status -> S I R);
 	parameters: #(beta lambda gamma mu);
 	transitions: #(
@@ -20,14 +20,14 @@ KendrickModel SIR
 		status -- mu --> Empty.
 		Empty -- mu --> S.).
 
-KendrickModel SEIRS
+KModel SEIRS
 	extends: 'SIR';
 	parameters: #(sigma nu);
 	delay: #(sigma , S -- lambda --> I  , E);
 	addTransition:	#(R -- nu --> S.);
 	addTransition: #(E -- mu --> Empty.).
 
-KendrickModel Spatial1
+KModel Spatial1
 	attribute: #(patch -> 1  2  3  4  5);
 	parameters: #(rho);
 	transitions: #(
@@ -43,13 +43,12 @@ Composition SEIRSpatial
 
 Scenario SEIRSpatialPopulation
 	on: 'SEIRSpatial';
-	populationSize: 5000;
 	S_patch: #(900 1000 1000 1000 1000);
 	I_patch: #(100 0 0 0 0).
 
 Scenario SEIRSpatialParameters
 	on: 'SEIRSpatial';
-        beta_patch: #(0.75 0.5 0.5 0.5 0.5);
+   beta_patch: #(0.75 0.5 0.5 0.5 0.5);
 	N: #(patch);
 	lambda: #(beta*I_patch/N);
 	mu: 0.0000365;
@@ -67,10 +66,9 @@ Simulation SEIRSSpatialRK rungeKutta
 Visualization SEIRSSpatialViz diagram 
 	for: 'SEIRSSpatialRK';
 	data: #(I_patch);
-	legends: #('patch 1' 'patch 2' 'patch 3' 'patch 4' 'patch 5');
 	legendTitle: 'Infectious';
 	xLabel: 'Time (days)';
-        exportToPng.
+   open.
 ```
 
 The same model can be written also in Pharo:
@@ -128,9 +126,7 @@ seirsConcern
         to: '{#status: #S}' 
         probability: [ :aModel | aModel atParameter: #mu ].
 
-model := KEModel new.
-model integrate: spatialConcern.
-model integrate: seirsConcern.
+model := spatialConcern + seirsConcern.
 
 model atParameter: #beta assignValue: [ :aModel| |c val| 
         c := aModel currentCompartment at: #patch.
@@ -159,18 +155,31 @@ model atParameter: #N assignValue: [ :aModel| |c|
         ].
 simulator := KESimulator new: #RungeKutta from: 0 to: 500 step: 1.
 simulator executeOn: model.
-db := KEDiagramBuilder new.
-db data: [|tmp| tmp := OrderedCollection new.
-  tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->1)}).
-  tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->2)}).
-  tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->3)}).
-  tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->4)}).
-  tmp add: (simulator timeSeriesOutputsAt: {(#status -> #I). (#patch ->5)}).
-  tmp] value.
-db legends: { 'patch 1'. 'patch 2'. 'patch 3'. 'patch 4'. 'patch 5'}.
-db legendTitle: 'Infectious'.
-db xLabel: 'Time (days)'.
-db open
+
+chart := KEChart new.
+chart
+		addDataFrame: (simulator
+						timeSeriesOutputsAt:
+							{#status -> #I.
+							#patch -> 1});
+		addDataFrame: (simulator
+						timeSeriesOutputsAt:
+							{(#status -> #I).
+							(#patch -> 2)});
+		addDataFrame: (simulator
+						timeSeriesOutputsAt:
+							{(#status -> #I).
+							(#patch -> 3)});
+		addDataFrame: (simulator
+						timeSeriesOutputsAt:
+							{(#status -> #I).
+							(#patch -> 4)});
+		addDataFrame: (simulator
+						timeSeriesOutputsAt:
+							{(#status -> #I).
+							(#patch -> 5)}).
+	chart legendTitle: 'Infectious'.
+	chart plot 
 ```
 
-![](images/example3.png)
+![](https://github.com/YvanGuifo/PhdThesisYvanGuifo_2019-2022/blob/master/notes-lectures/Wiki%20Kendrick/SEIRS%2BPatch.png)

@@ -1,6 +1,6 @@
 The SEIRS model is specified in Kendrick as below:
 ```smalltalk
-KendrickModel SEIRS
+KModel SEIRS
     attribute: #(status -> S E I R);
     parameters: #(beta lambda gamma mu sigma nu);
     lambda: #(beta*I);
@@ -25,7 +25,7 @@ Scenario Scr1
     S: 4990;
     I: 10.
 
-Simulation InfluenzaSim rungeKutta
+Simulation InfluenzaSim gillespie 
     scenario: 'Scr1';
     from: 0;
     to: 500;
@@ -34,5 +34,5 @@ Simulation InfluenzaSim rungeKutta
 Visualization InfluenzaViz diagram
     for: 'InfluenzaSim';
     xLabel: 'Time (days)';
-    exportToPng.
+    open.
 ```

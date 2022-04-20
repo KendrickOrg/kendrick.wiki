@@ -5,7 +5,7 @@ Kendrick is specifically an embedded language inside the host language Smalltalk
 In order to facilitate the usages of domain experts in epidemiological modelling without programming, the textual DSL Kendrick allows to easily specify a compartmental model of epidemics and to simulate it through deterministic, stochastic or individual-based formalisms. The example below defines a measles model (a SEIR model) with Kendrick language. The model is then run with a deterministic simulator (using RungeKutta 4th method). The script following is used in the version 0.42 of Kendrick
  
 ```Smalltalk
-KendrickModel SEIR
+KModel SEIR
 	attribute: #(status -> S E I R);
 	parameters: #(beta gamma mu sigma); 
 	equations: #(
@@ -20,7 +20,7 @@ Composition Measles
 
 Scenario MeaslesParams
         on: 'Measles';
-        populationSize: 100000;
+       
 	S: 99999;
 	I: 1;
 	beta: 0.0000214;
@@ -37,7 +37,7 @@ Simulation MeaslesRKSim rungeKutta
 Visualization MeaslesDiagramViz diagram 
 	for: 'MeaslesRKSim';
 	xLabel: 'Time';
-        exportToPng.
+        open.
 ```
 * "Syntax of Kendrick":https://github.com/UMMISCO/Kendrick/wiki/Syntax-of-Kendrick
 * Some details of the implementation are available here: "Implementation details":https://github.com/UMMISCO/kendrick/wiki/Implementation-details

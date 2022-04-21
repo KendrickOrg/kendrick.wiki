@@ -1,0 +1,1 @@
+Custom sidebar of the Kendrick Wiki

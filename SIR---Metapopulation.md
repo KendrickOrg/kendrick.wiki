@@ -90,4 +90,49 @@
 	chart plot 
 ```
 
+The DSL code for this example without the `visualization` entity
+
+```Smalltalk
+KModel SIR
+	attribute: #(status -> S I R);
+	parameters: #(beta lambda gamma mu);
+	transitions: #(
+		S -- lambda --> I.
+		I -- gamma --> R.);
+	lambda: #(beta*I/N).
+
+
+KModel Metapop
+	attribute: #(patch -> 1  2  3);
+	parameters: #(rho);
+	transitions: #(
+		1 -- rho --> 2.
+		2 -- rho --> 3.
+		3 -- rho --> 1.).
+
+Composition SIRMetapop
+	model: 'SIR';
+	model: 'Metapop'.
+
+Scenario SIRMetapopPopulation
+	on: 'SIRMetapop';
+	S_patch: #(90 100 100);
+	I_patch: #(10 0 0).
+	
+Scenario SIRMetapopParameters
+	on: 'SIRMetapop';
+   beta: 0.1;
+	N: #(patch);
+	lambda: #(beta*I_patch/N);
+	gamma: 1/30;
+	rho: 0.03.
+	
+Simulation SIRMetapopRK rungeKutta
+	scenarios: #(SIRMetapopPopulation SIRMetapopParameters);
+	from: 0; 
+	to: 365; 
+	step: 1.
+
+```
+
 ![SIRMetapopulation](https://github.com/YvanGuifo/PhdThesisYvanGuifo_2019-2022/blob/master/notes-lectures/Images%20de%20document%20de%20note%20de%20lecture/SIRMetapopulation%20.png)

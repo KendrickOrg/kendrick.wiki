@@ -1,3 +1,3 @@
 Custom sidebar of the Kendrick Wiki
 
-https://github.com/KendrickOrg/kendrick/wiki/SIR---Metapopulation
+[SIR---Metapopulation](https://github.com/KendrickOrg/kendrick/wiki/SIR---Metapopulation)

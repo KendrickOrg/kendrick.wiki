@@ -70,3 +70,6 @@ Visualization MeaslesDiagramViz diagram
 ```
 ![Screenshot 2022-04-14 at 16 29 09](https://user-images.githubusercontent.com/327334/163345849-d7b332b8-e430-4eda-ad83-f050d0e2e4c5.png)
 
+Tests of this mode
+https://github.com/KendrickOrg/kendrick/blob/master/src/Kendrick/DSLExamples.class.st
+
